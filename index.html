@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lambasingi Araku Ride</title>
-<meta name="claude:search" content="A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone. Each day shows the route, distance, stay, a timed route line of stops with map links and tick boxes, and a separate shoot list that groups every shot by place, with the camera to use, its settings and a tick box. Looks like a travel poster and rider's roadbook, with misty green ghat hills and a marigold sunrise at the top.">
+<meta name="claude:search" content="A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone, with a timed route line of stops, stays, notes and a shoot checklist grouped by place with the camera and settings for each shot. Looks like a travel poster and rider&#x27;s roadbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday travel, warm and outdoorsy, readable at a chai stop
-   IDEA a hill-station travel poster that opens into a rider's roadbook
-   PICTURE layered Eastern Ghats ridges in fog, coffee shrubs, pines, a ghat road and marigold sun
-   COLOUR deep ghat green, mist white, marigold sunrise accent; night is the same valley before dawn
+   IDEA a travel poster that opens into a rider's roadbook and a shoot checklist
+   PICTURE a layered landscape (hills or coast) with a winding road, a rider and the sun
+   COLOUR set per ride in the data: ground green or sea, a sunrise accent, white page
    TYPE Big Shoulders Display for headings and times, DM Sans for text
-   LAYOUT full-bleed poster band, figure strip, sticky day chips, day route lines stacked; one column on phone */
+   LAYOUT poster band, figure strip, sticky plan/shoot toggle with day chips, stacked day cards */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1712);--card:light-dark(#f2f6f1,#15231c);--ink:light-dark(#13241b,#eaf2ec);--soft:light-dark(#4f6559,#a3b8ab);--line:light-dark(#d4e0d6,#2a3e33);--g:#1f4a36;--gd:#143426;--mari:#f2a234;--acc:light-dark(#b8650a,#f2a234)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +32,7 @@ a{color:var(--acc)}
 .poster{position:relative;background:var(--gd);color:#fff;overflow:hidden;min-height:clamp(600px,52vw,620px);display:grid;align-content:start}
 .poster svg{position:absolute;inset:0;width:100%;height:100%}
 .ptxt{position:relative;padding-top:clamp(28px,5vw,48px)}
-.ptxt small{display:block;font-weight:500;font-size:15px;color:#ffe3b8;margin-bottom:6px}
+.ptxt small{display:block;font-weight:500;font-size:15px;color:#ffe3b8;margin-bottom:6px;text-shadow:0 1px 8px rgba(10,30,30,.4)}
 .ptxt h1{font-size:clamp(52px,8vw,84px);color:#fff;max-width:11ch;line-height:.92;text-shadow:0 2px 12px rgba(10,40,30,.35)}
 .ptxt p{text-shadow:0 1px 8px rgba(10,40,30,.4);margin:12px 0 0;max-width:30ch;font-size:17px;color:#f4f1e6}
 .bike{animation:ride 16s linear infinite}
@@ -41,23 +41,38 @@ a{color:var(--acc)}
 <header class="poster">
 <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6a63"/><stop offset=".55" stop-color="#e9a65a"/><stop offset="1" stop-color="#f7d79a"/></linearGradient>
     <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
     <g id="shrub"><ellipse cx="0" cy="0" rx="13" ry="8" fill="#2f6b4a"/><ellipse cx="-3" cy="-3" rx="7" ry="4" fill="#3f8a5e"/></g>
     <g id="pine"><path d="M0-46 L13-8 H5 L16 14 H-16 L-5-8 H-13Z" fill="#0e2a1e"/><rect x="-2" y="14" width="4" height="8" fill="#0e2a1e"/></g>
+    <g id="palm"><path d="M0 0 C4-30 2-60 -6-92" stroke="#3a2a1a" stroke-width="6" fill="none"/><path d="M-6-92 C-30-100 -50-90 -62-74 M-6-92 C-26-112 -48-114 -60-108 M-6-92 C10-112 34-114 48-104 M-6-92 C18-100 40-92 50-76 M-6-92 C-4-116 6-126 16-128" stroke="#174a3a" stroke-width="9" fill="none" stroke-linecap="round"/></g>
   </defs>
-  <rect width="1200" height="620" fill="url(#sky)"/>
-  <circle cx="740" cy="330" r="140" fill="url(#glow)"/>
-  <circle cx="740" cy="335" r="58" fill="#f2a234"/>
-  <path d="M0 360 C150 300 260 330 380 295 S620 320 740 285 S980 320 1080 290 S1170 300 1200 292 V620 H0Z" fill="#7aa38a" opacity=".75"/>
-  <rect y="318" width="1200" height="60" fill="url(#fog)"/>
-  <path d="M0 405 C120 370 240 392 360 360 S600 395 720 365 S940 392 1060 358 S1170 372 1200 366 V620 H0Z" fill="#4c7d62"/>
-  <rect y="372" width="1200" height="56" fill="url(#fog)" opacity=".8"/>
-  <path d="M0 455 C160 420 300 448 460 414 S720 452 880 425 S1100 446 1200 420 V620 H0Z" fill="#2a5a41"/>
-  <g id="shrubs"></g>
-  <path d="M0 520 C180 492 340 515 520 488 S820 520 1000 492 S1140 505 1200 498 V620 H0Z" fill="#143426"/>
-  <g id="pines"></g>
+  <g id="scene-hills">
+    <linearGradient id="skyH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6a63"/><stop offset=".55" stop-color="#e9a65a"/><stop offset="1" stop-color="#f7d79a"/></linearGradient>
+    <rect width="1200" height="620" fill="url(#skyH)"/>
+    <circle cx="740" cy="330" r="140" fill="url(#glow)"/>
+    <circle cx="740" cy="335" r="58" fill="#f2a234"/>
+    <path d="M0 360 C150 300 260 330 380 295 S620 320 740 285 S980 320 1080 290 S1170 300 1200 292 V620 H0Z" fill="#7aa38a" opacity=".75"/>
+    <rect y="318" width="1200" height="60" fill="url(#fog)"/>
+    <path d="M0 405 C120 370 240 392 360 360 S600 395 720 365 S940 392 1060 358 S1170 372 1200 366 V620 H0Z" fill="#4c7d62"/>
+    <rect y="372" width="1200" height="56" fill="url(#fog)" opacity=".8"/>
+    <path d="M0 455 C160 420 300 448 460 414 S720 452 880 425 S1100 446 1200 420 V620 H0Z" fill="#2a5a41"/>
+    <g id="shrubs"></g>
+    <path d="M0 520 C180 492 340 515 520 488 S820 520 1000 492 S1140 505 1200 498 V620 H0Z" fill="#143426"/>
+    <g id="pines"></g>
+  </g>
+  <g id="scene-coast">
+    <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6f8b"/><stop offset=".6" stop-color="#f0b46a"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d93b5"/><stop offset="1" stop-color="#16506d"/></linearGradient>
+    <rect width="1200" height="620" fill="url(#skyC)"/>
+    <circle cx="740" cy="360" r="150" fill="url(#glow)"/>
+    <circle cx="740" cy="372" r="60" fill="#f2a234"/>
+    <rect y="372" width="1200" height="248" fill="url(#sea)"/>
+    <g id="waves"></g>
+    <path d="M0 470 C200 455 380 478 560 462 S900 480 1200 458 V620 H0Z" fill="#e8d3a6"/>
+    <path d="M0 520 C220 505 420 525 640 510 S980 528 1200 508 V620 H0Z" fill="#d2b57e"/>
+    <g id="palms"></g>
+  </g>
   <path id="road" d="M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512" fill="none" stroke="#d7b98a" stroke-width="7" stroke-linecap="round"/>
   <path d="M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="12 14" opacity=".8"/>
   <g class="bike" style="offset-path:path('M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512');offset-rotate:auto">
@@ -65,9 +80,9 @@ a{color:var(--acc)}
   </g>
 </svg>
 <div class="wrap ptxt">
-  <small>4 days · 3 nights · from Vijayawada</small>
-  <h1>Into the clouds of Araku</h1>
-  <p>Ghat roads, cold mornings and cloud-sea sunrises, then home.</p>
+  <small id="kicker"></small>
+  <h1 id="htitle"></h1>
+  <p id="hsub"></p>
 </div>
 </header>
 
@@ -79,13 +94,7 @@ a{color:var(--acc)}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--mari);color:#1b1206;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 @media(max-width:640px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.go{grid-column:1/-1;justify-content:center}}
 </style>
-<div class="strip"><div class="wrap">
-  <div><b>~1,000 km</b><span>full loop</span></div>
-  <div><b>2 ghats</b><span>up and down</span></div>
-  <div><b>3 resorts</b><span>Lambasingi, Araku, Tyda</span></div>
-  <div><b>3–4°C</b><span>coldest mornings</span></div>
-  <a class="go" href="https://www.google.com/maps/dir/Vijayawada/Lambasingi/Paderu/Araku+Valley/Tyda/Vijayawada">Full route in Maps ↗</a>
-</div></div>
+<div class="strip"><div class="wrap" id="strip"></div></div>
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -129,53 +138,28 @@ a{color:var(--acc)}
 .ck:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
 .stop.done .ck{background:var(--g);border-color:var(--g);color:#fff}
 .stop.done h3{text-decoration:line-through;text-decoration-color:var(--soft)}
-.shots{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0 4px}
-.shots h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:22px;color:var(--acc);grid-row:span 2}
-.shots ul{margin:0;padding-left:18px}
-.shots li{font-size:15px;margin:2px 0}
-@media(max-width:480px){.stop{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 8px}.dn{font-size:52px}.shots{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div id="plan">
-<main class="wrap" id="days"></main>
-
-<style>
+.toshoot{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin:14px 0 4px;padding:0 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+.toshoot span{color:var(--acc);white-space:nowrap}
+@media(max-width:480px){.stop{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 8px}.dn{font-size:52px}}
 .sec{padding-block:34px 10px}
 .sec h2{font-size:clamp(30px,6vw,40px);margin-bottom:14px}
-.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .stay{background:var(--g);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column}
 .stay small{color:var(--mari);font-weight:700;font-size:13px}
 .stay h3{font-size:19px;margin:4px 0 6px}
 .stay p{margin:0 0 10px;font-size:15px;color:#dbe8df;flex:1}
 .stay a{color:#fff;font-weight:700;font-size:14px;text-decoration:none}
-@media(max-width:720px){.stays{grid-template-columns:minmax(0,1fr)}}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .note{background:var(--card);border-radius:14px;padding:14px 16px}
 .note h3{font-size:16px;font-weight:700;margin-bottom:4px}
 .note p,.note li{font-size:15px;margin:0}
 .note ul{margin:0;padding-left:18px}
 @media(max-width:600px){.notes{grid-template-columns:minmax(0,1fr)}}
-.foot{padding-block:26px 44px;font-size:13px;color:var(--soft)}
-.reset{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 </style>
-<section class="wrap sec" id="stays">
-  <h2>Where you sleep</h2>
-  <div class="stays">
-    <div class="stay"><small>Night 1 · Lambasingi</small><h3>Hamsa Hill Resort</h3><p>Pool, open grounds, bonfire. From about ₹2,500 a night.</p><a href="https://www.google.com/maps/search/?api=1&query=Hamsa+Hill+Resort+Lambasingi">Map ↗</a></div>
-    <div class="stay"><small>Night 2 · Araku</small><h3>Mountain View Resorts</h3><p>Rooms and cottages with private balconies facing the valley. Ask for a valley-facing one.</p><a href="https://www.google.com/maps/search/?api=1&query=Mountain+View+Resorts+Araku+Valley">Map ↗</a></div>
-    <div class="stay"><small>Night 3 · Tyda</small><h3>Jungle Bells (Haritha)</h3><p>Government-run eco resort with pool and restaurant. Shortens the ride home.</p><a href="https://www.google.com/maps/search/?api=1&query=Jungle+Bells+Tyda">Map ↗</a></div>
-  </div>
-</section>
-
-<section class="wrap sec" id="notes">
-  <h2>Before you ride</h2>
-  <div class="notes">
-    <div class="note"><h3>Cold kit</h3><ul><li>Thermal base layers and winter gloves</li><li>Pinlock or anti-fog visor</li><li>Neck warmer for 5:30 AM starts</li></ul></div>
-    <div class="note"><h3>Camera kit</h3><ul><li>Action cam at 4K 60fps for riding</li><li>Tripod for the two sunrise timelapses</li><li>Spare batteries in an inside pocket</li><li>Microfibre cloth for lens fog</li></ul></div>
-    <div class="note"><h3>Walking kept short</h3><p>Madagada: stop at the first viewpoint, a short walk from parking. Vanjangi is left out: no private vehicles up the hill, then about an hour on foot.</p></div>
-    <div class="note"><h3>Book early</h3><p>Christmas and New Year are the busiest weeks here. Book all three stays early and read recent reviews first.</p></div>
-  </div>
-</section>
-
+<div id="plan">
+<main class="wrap" id="days"></main>
+<section class="wrap sec" id="stays"><h2>Where you sleep</h2><div class="stays" id="staylist"></div></section>
+<section class="wrap sec" id="notes"><h2>Before you ride</h2><div class="notes" id="notelist"></div></section>
 </div>
 
 <style>
@@ -183,17 +167,17 @@ a{color:var(--acc)}
 .prog{height:10px;border-radius:99px;background:var(--card);overflow:hidden;margin:6px 0 4px}
 .prog i{display:block;height:100%;width:0;background:var(--mari);transition:width .3s}
 .pnum{font-size:14px;font-weight:700}
-.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
 .kitc{background:var(--card);border-radius:14px;padding:14px 16px}
 .kitc h3{font-size:17px;font-weight:700;margin:6px 0 4px}
 .kitc p{margin:0 0 6px;font-size:15px}
 .kitc ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
-@media(max-width:720px){.kit{grid-template-columns:minmax(0,1fr)}}
 .dev{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
-.dev.d360{background:var(--mari);color:#1b1206}
-.dev.dCAN{background:var(--g);color:#fff}
-.dev.dS24{border:1.5px solid var(--ink);color:var(--ink)}
-.dev.dALL{background:var(--card);color:var(--soft)}
+.dev.c0{background:var(--mari);color:#1b1206}
+.dev.c1{background:var(--g);color:#fff}
+.dev.c2{border:1.5px solid var(--ink);color:var(--ink)}
+.dev.c3{background:#6b4fa0;color:#fff}
+.dev.cA{background:var(--card);color:var(--soft)}
 .scene{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
 .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);padding:10px 14px}
 .sh b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;color:var(--acc)}
@@ -207,8 +191,8 @@ a{color:var(--acc)}
 .shot.done .ck{background:var(--g);border-color:var(--g);color:#fff}
 .shot.done p{text-decoration:line-through;text-decoration-color:var(--soft);color:var(--soft)}
 .dcount{margin-left:auto;font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
-.toshoot{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin:14px 0 4px;padding:0 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
-.toshoot span{color:var(--acc);white-space:nowrap}
+.foot{padding-block:26px 44px;font-size:13px;color:var(--soft)}
+.reset{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 </style>
 <div id="shoot" hidden>
 <section class="wrap sec" id="kit">
@@ -216,207 +200,96 @@ a{color:var(--acc)}
   <p class="lead">Every shot, by place. Tick each one as you get it, before you leave the spot.</p>
   <div class="pnum" id="pnum"></div>
   <div class="prog"><i id="pbar"></i></div>
-  <div class="kit">
-    <div class="kitc"><span class="dev d360">Insta360</span><h3>Rides with you</h3><p>Helmet POV, or third-person on the long selfie stick clamped to the bike.</p><ul><li>360 video, top resolution, 30fps; reframe later in the Insta360 app</li><li>Wind muff on, wind reduction on</li><li>Mount the stick before riding; never hold it while riding</li></ul></div>
-    <div class="kitc"><span class="dev dCAN">Canon 1300D</span><h3>Lives on the tripod</h3><p>Ride-pasts, wides, sunsets and every thumbnail photo.</p><ul><li>1080p 25fps, manual mode, shutter 1/50 s</li><li>ISO 100 to 400 by day, f/8 to f/11 in bright sun</li><li>Manual focus on the spot you will ride past</li><li>Clips stop at about 30 min or 4 GB; spare battery in a warm pocket</li></ul></div>
-    <div class="kitc"><span class="dev dS24">Galaxy S24</span><h3>In your hand</h3><p>Close-ups, slow motion, time-lapses and vertical clips for reels.</p><ul><li>4K 30fps; Slow motion mode for pours and water</li><li>Hyperlapse mode on the mini tripod for time-lapses</li><li>Press and hold on the sky to lock exposure and focus</li><li>One tripod? The S24 time-lapse gets it; rest the Canon on the seat</li></ul></div>
-  </div>
+  <div class="kit" id="kitlist"></div>
 </section>
 <div id="sdays"></div>
 </div>
 
 <footer class="wrap foot">
-  Distances and times are approximate. Check Maps and the weather on the morning of each day.
+  <span id="foottext"></span>
   <br><button class="reset" id="reset" type="button">Clear ride plan ticks</button> <button class="reset" id="reset2" type="button">Clear shoot list ticks</button>
 </footer>
 
 <script>
 {
+const R={"title": "Lambasingi Araku Ride", "app": {"name": "Araku Ride", "slug": "araku", "appId": "com.souravsahoo.arakuride", "file": "Araku-Ride"}, "search": "A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone, with a timed route line of stops, stays, notes and a shoot checklist grouped by place with the camera and settings for each shot. Looks like a travel poster and rider's roadbook.", "colors": {"g": "#1f4a36", "gd": "#143426", "mari": "#f2a234"}, "hero": {"scene": "hills", "kicker": "4 days · 3 nights · from Vijayawada", "title": "Into the clouds of Araku", "sub": "Ghat roads, cold mornings and cloud-sea sunrises, then home."}, "figs": [["~1,000 km", "full loop"], ["2 ghats", "up and down"], ["3 resorts", "Lambasingi, Araku, Tyda"], ["3–4°C", "coldest mornings"]], "route": "https://www.google.com/maps/dir/Vijayawada/Lambasingi/Paderu/Araku+Valley/Tyda/Vijayawada", "days": [{"n": "1", "route": "Vijayawada → Lambasingi", "km": "~380 km", "hrs": "8–9 hrs", "stay": "Hamsa Hill Resort", "stops": [{"time": "5:00 AM", "name": "Leave Vijayawada on NH16", "note": "Early start beats the truck traffic.", "tags": ["Highway"], "q": "Vijayawada"}, {"time": "8:30 AM", "name": "Rajahmundry, Godavari crossing", "note": "Breakfast. Bridge and river B-roll in soft light.", "tags": ["Film", "Roadside"], "q": "Rajahmundry Godavari bridge"}, {"time": "12:00 PM", "name": "Turn off NH16 for Narsipatnam", "note": "Lunch in Narsipatnam before the climb.", "tags": ["Food"], "q": "Narsipatnam"}, {"time": "2:30 PM", "name": "Narsipatnam to Lambasingi ghat", "note": "Best riding footage of the day: hairpins, chase cam, helmet POV.", "tags": ["Film", "Ghat"], "q": "Lambasingi ghat road"}, {"time": "4:30 PM", "name": "Check in, Hamsa Hill Resort", "note": "Get out of riding gear before the cold sets in.", "tags": ["Stay"], "q": "Hamsa Hill Resort Lambasingi"}, {"time": "5:15 PM", "name": "Golden hour at the strawberry fields", "note": "Bike and fields shots, straight from the roadside.", "tags": ["Film", "Roadside"], "q": "Lambasingi strawberry farms"}, {"time": "7:30 PM", "name": "Bonfire at the resort", "note": "Star timelapse if the sky is clear.", "tags": ["Film", "Rest"], "q": "Hamsa Hill Resort Lambasingi"}]}, {"n": "2", "route": "Lambasingi → Paderu → Araku", "km": "~110 km", "hrs": "3.5–4 hrs", "stay": "Mountain View Resorts", "stops": [{"time": "5:45 AM", "name": "Mist ride around Lambasingi", "note": "POV through fog on near-empty roads.", "tags": ["Film", "Roadside"], "q": "Lambasingi"}, {"time": "6:30 AM", "name": "Thajangi Reservoir at first light", "note": "Mist over water, about 6 km out. Tripod timelapse.", "tags": ["Film", "Short walk"], "q": "Thajangi Reservoir"}, {"time": "9:30 AM", "name": "Breakfast and checkout", "note": "Back up your memory cards.", "tags": ["Stay"], "q": "Hamsa Hill Resort Lambasingi"}, {"time": "10:30 AM", "name": "Ride Lambasingi to Paderu", "note": "Coffee and pepper estates along the road. Gimbal drive-bys.", "tags": ["Film", "Ghat"], "q": "Paderu"}, {"time": "1:00 PM", "name": "Lunch in Paderu", "note": "", "tags": ["Food"], "q": "Paderu"}, {"time": "2:30 PM", "name": "Chaparai Waterfalls", "note": "On the Paderu–Araku road. Short walk down to the rocks.", "tags": ["Film", "Short walk"], "q": "Chaparai Waterfalls Araku"}, {"time": "4:00 PM", "name": "Check in, Araku resort", "note": "Valley-view balcony room.", "tags": ["Stay"], "q": "Mountain View Resorts Araku Valley"}, {"time": "5:15 PM", "name": "Sunset from your balcony", "note": "Easy evening. Araku coffee and bamboo chicken.", "tags": ["Film", "Rest"], "q": "Araku Valley"}]}, {"n": "3", "route": "Araku → Galikonda → Ananthagiri → Tyda", "km": "~70 km", "hrs": "2.5 hrs + stops", "stay": "Jungle Bells, Tyda", "stops": [{"time": "5:30 AM", "name": "Madagada sunrise point", "note": "Hero shot of the trip: the cloud sea. First viewpoint only.", "tags": ["Film", "Short walk"], "q": "Madagada Viewpoint Araku"}, {"time": "8:30 AM", "name": "Breakfast and checkout", "note": "", "tags": ["Stay"], "q": "Mountain View Resorts Araku Valley"}, {"time": "10:00 AM", "name": "Araku Coffee Museum", "note": "Indoors, little walking. Coffee pour close-ups.", "tags": ["Film"], "q": "Araku Coffee Museum"}, {"time": "11:30 AM", "name": "Galikonda viewpoint", "note": "Roadside panorama. Wide shots from the ground.", "tags": ["Film", "Roadside"], "q": "Galikonda Viewpoint"}, {"time": "12:30 PM", "name": "Ananthagiri coffee estates", "note": "Roadside B-roll, then lunch at Ananthagiri.", "tags": ["Film", "Food"], "q": "Ananthagiri coffee plantations"}, {"time": "2:30 PM", "name": "Borra Caves", "note": "Lots of steps. Skip it if you want an easy day.", "tags": ["Optional", "Steps"], "q": "Borra Caves"}, {"time": "4:00 PM", "name": "Check in, Jungle Bells, Tyda", "note": "Takes about 35 km off tomorrow.", "tags": ["Stay"], "q": "Jungle Bells Tyda"}, {"time": "5:00 PM", "name": "Damuku viewpoint sunset", "note": "Roadside. Valley and railway line in view.", "tags": ["Film", "Roadside"], "q": "Damuku Viewpoint"}]}, {"n": "4", "route": "Tyda → Ananthagiri ghat → Vijayawada", "km": "~430 km", "hrs": "9–10 hrs", "stay": "Home", "stops": [{"time": "6:30 AM", "name": "Early breakfast at Tyda", "note": "", "tags": ["Stay"], "q": "Jungle Bells Tyda"}, {"time": "7:15 AM", "name": "Descend the Ananthagiri ghat", "note": "Downhill hairpins in morning light. Last ghat footage.", "tags": ["Film", "Ghat"], "q": "Ananthagiri ghat road"}, {"time": "9:30 AM", "name": "Rejoin NH16 near Anakapalli", "note": "The highway stretch begins.", "tags": ["Highway"], "q": "Anakapalli"}, {"time": "1:30 PM", "name": "Lunch in Rajahmundry", "note": "", "tags": ["Food"], "q": "Rajahmundry"}, {"time": "6:30 PM", "name": "Home in Vijayawada", "note": "Aim to finish before full dark.", "tags": ["Home"], "q": "Vijayawada"}]}], "stays": [{"night": "Night 1 · Lambasingi", "name": "Hamsa Hill Resort", "note": "Pool, open grounds, bonfire. From about ₹2,500 a night.", "q": "Hamsa Hill Resort Lambasingi"}, {"night": "Night 2 · Araku", "name": "Mountain View Resorts", "note": "Rooms and cottages with private balconies facing the valley. Ask for a valley-facing one.", "q": "Mountain View Resorts Araku Valley"}, {"night": "Night 3 · Tyda", "name": "Jungle Bells (Haritha)", "note": "Government-run eco resort with pool and restaurant. Shortens the ride home.", "q": "Jungle Bells Tyda"}], "notes": [{"h": "Cold kit", "items": ["Thermal base layers and winter gloves", "Pinlock or anti-fog visor", "Neck warmer for 5:30 AM starts"]}, {"h": "Camera kit", "items": ["Charge Canon, Insta360 and S24 every night", "Tripod and mini tripod", "Spare Canon battery in an inside pocket", "Microfibre cloth for lens fog"]}, {"h": "Walking kept short", "p": "Madagada: stop at the first viewpoint, a short walk from parking. Vanjangi is left out: no private vehicles up the hill, then about an hour on foot."}, {"h": "Book early", "p": "Christmas and New Year are the busiest weeks here. Book all three stays early and read recent reviews first."}], "kit": [{"id": "360", "label": "Insta360", "role": "Rides with you", "use": "Helmet POV, or third-person on the long selfie stick clamped to the bike.", "settings": ["360 video, top resolution, 30fps; reframe later in the Insta360 app", "Wind muff on, wind reduction on", "Mount the stick before riding; never hold it while riding"]}, {"id": "CAN", "label": "Canon 1300D", "role": "Lives on the tripod", "use": "Ride-pasts, wides, sunsets and every thumbnail photo.", "settings": ["1080p 25fps, manual mode, shutter 1/50 s", "ISO 100 to 400 by day, f/8 to f/11 in bright sun", "Manual focus on the spot you will ride past", "Clips stop at about 30 min or 4 GB; spare battery in a warm pocket"]}, {"id": "S24", "label": "Galaxy S24", "role": "In your hand", "use": "Close-ups, slow motion, time-lapses and vertical clips for reels.", "settings": ["4K 30fps; Slow motion mode for pours and water", "Hyperlapse mode on the mini tripod for time-lapses", "Press and hold on the sky to lock exposure and focus", "One tripod? The S24 time-lapse gets it; rest the Canon on the seat"]}], "shoot": [{"n": "1", "scenes": [{"code": "D1-S1", "time": "4:45 AM", "place": "Home, Vijayawada", "q": "Vijayawada", "why": "Gear-up in the dark", "shots": [{"cam": "S24", "what": "Close-ups: gloves on, helmet buckle, key turn, headlight on", "how": "4K 30fps, hold each 5 s"}, {"cam": "CAN", "what": "Wide of you gearing up beside the bike", "how": "Tripod, 18mm, ISO up to 1600 in the dark"}, {"cam": "360", "what": "Engine start in POV, then leave it rolling as you ride out", "how": "Helmet mount; start recording before the engine"}]}, {"code": "D1-S2", "time": "5:00 to 7:30 AM", "place": "NH16, first safe pull-off after sunrise", "q": "NH16 Vijayawada Eluru", "why": "Empty highway at dawn", "shots": [{"cam": "360", "what": "Sunrise over the fields in POV", "how": "Helmet; record in 5 minute chunks"}, {"cam": "CAN", "what": "Ride-past with the sun behind you", "how": "Tripod at a safe lay-by, ride away, turn, ride past twice"}, {"cam": "S24", "what": "Vertical clip of the bike against the dawn sky", "how": "For the reels"}]}, {"code": "D1-S3", "time": "8:30 AM", "place": "Rajahmundry", "q": "Rajahmundry Godavari bridge", "why": "Breakfast and the Godavari", "shots": [{"cam": "S24", "what": "Chai pour and breakfast close-ups", "how": "Slow motion mode for the pour"}, {"cam": "360", "what": "Godavari bridge crossing, third-person", "how": "Selfie stick clamped to the bike; set up before the bridge, no stopping on it"}, {"cam": "CAN", "what": "River wide from a safe spot, plus a photo", "how": "Tripod, 18mm"}]}, {"code": "D1-S4", "time": "2:30 PM", "place": "Narsipatnam to Lambasingi ghat", "q": "Lambasingi ghat road", "why": "The ghat climb", "shots": [{"cam": "360", "what": "Third-person through the hairpins: the key riding shot", "how": "Selfie stick on the bike; record the whole climb"}, {"cam": "CAN", "what": "Tripod at one hairpin: ride up, come back, ride up again", "how": "55mm, from the outside of the bend, off the road"}, {"cam": "S24", "what": "Hands and gear shifts, quick handheld cutaways at a stop", "how": "4K 30fps"}]}, {"code": "D1-S5", "time": "~4:00 PM", "place": "Top of the ghat", "q": "Lambasingi", "why": "The cold arrives", "shots": [{"cam": "S24", "what": "Weather app or temperature close-up; zipping the jacket", "how": "4K 30fps"}, {"cam": "CAN", "what": "First view over the hills, video wide plus a thumbnail photo", "how": "Tripod, 18mm, f/8"}, {"cam": "ALL", "what": "30 seconds of ambient sound on the S24 voice recorder", "how": "Name it D1-S5"}]}, {"code": "D1-S6", "time": "4:30 PM", "place": "Hamsa Hill Resort", "q": "Hamsa Hill Resort Lambasingi", "why": "Arrival", "shots": [{"cam": "360", "what": "Ride in through the gate, helmet off", "how": "Helmet mount"}, {"cam": "S24", "what": "Room or balcony reveal: walk in and open the curtain; pool wide", "how": "4K 30fps, slow steady walk"}]}, {"code": "D1-S7", "time": "5:15 PM", "place": "Strawberry fields, Lambasingi", "q": "Lambasingi strawberry farms", "why": "Golden hour", "shots": [{"cam": "CAN", "what": "Silhouette of you and the bike against the low sun, video and photos", "how": "Tripod, 55mm, expose for the sky"}, {"cam": "S24", "what": "Strawberry close-ups; picking one in slow motion", "how": "Slow motion mode"}, {"cam": "S24", "what": "Vertical walk back to the bike", "how": "For the reels"}]}, {"code": "D1-S8", "time": "7:30 PM", "place": "Resort bonfire", "q": "Hamsa Hill Resort Lambasingi", "why": "Bonfire and stars", "shots": [{"cam": "S24", "what": "Flames and hands warming in slow motion", "how": "Slow motion mode"}, {"cam": "CAN", "what": "Star photos if the sky is clear", "how": "18mm, f/3.5, 15 s, ISO 3200, 2 s self-timer"}, {"cam": "S24", "what": "Night sky time-lapse", "how": "Hyperlapse on the tripod, 20 minutes"}]}, {"code": "D1-EV", "time": "Night", "place": "Room", "q": "Hamsa Hill Resort Lambasingi", "why": "Before bed", "shots": [{"cam": "ALL", "what": "Charge Canon battery, Insta360 and S24; back up all three cards", "how": "Then wipe the lenses and lay out gloves and thermals for the morning"}]}]}, {"n": "2", "scenes": [{"code": "D2-S1", "time": "5:45 AM", "place": "Roads around Lambasingi", "q": "Lambasingi", "why": "Fog ride", "shots": [{"cam": "CAN", "what": "Your headlight coming out of the fog towards the camera: the key shot", "how": "Tripod off the roadside, manual focus on the road, 1080p 25fps"}, {"cam": "360", "what": "Fog POV on the empty road", "how": "Helmet mount"}, {"cam": "S24", "what": "Your breath in the cold air, close-up", "how": "4K 30fps"}]}, {"code": "D2-S2", "time": "6:30 AM", "place": "Thajangi Reservoir", "q": "Thajangi Reservoir", "why": "Mist on the water", "shots": [{"cam": "S24", "what": "Mist lifting off the water", "how": "Hyperlapse on the tripod, 15 minutes, exposure locked"}, {"cam": "CAN", "what": "Wide of you sitting by the water with chai, video and photos", "how": "Canon on the bike seat or a rock, 18mm"}, {"cam": "ALL", "what": "30 seconds of ambient sound", "how": "Name it D2-S2"}]}, {"code": "D2-S3", "time": "9:30 AM", "place": "Resort", "q": "Hamsa Hill Resort Lambasingi", "why": "Packing up", "shots": [{"cam": "S24", "what": "Strapping luggage, boots on, map on the phone: quick cuts", "how": "4K 30fps, 3 s each"}]}, {"code": "D2-S4", "time": "10:30 AM", "place": "Lambasingi to Paderu estates", "q": "Paderu", "why": "Coffee and pepper country", "shots": [{"cam": "360", "what": "Third-person between estate rows", "how": "Selfie stick on the bike"}, {"cam": "CAN", "what": "Ride-past between estate rows", "how": "Tripod, 55mm"}, {"cam": "S24", "what": "Coffee cherries and pepper vines close-up", "how": "4K 30fps; ask before filming people"}]}, {"code": "D2-S5", "time": "2:30 PM", "place": "Chaparai Waterfalls", "q": "Chaparai Waterfalls Araku", "why": "Water over rocks", "shots": [{"cam": "S24", "what": "Water over the rocks in slow motion", "how": "Slow motion mode"}, {"cam": "CAN", "what": "Wide with the bike parked near the falls", "how": "Tripod, 18mm, f/11"}]}, {"code": "D2-S6", "time": "4:00 PM", "place": "Mountain View Resorts, Araku", "q": "Mountain View Resorts Araku Valley", "why": "Arrival", "shots": [{"cam": "360", "what": "Ride in, helmet off", "how": "Helmet mount"}, {"cam": "S24", "what": "Balcony reveal over the valley", "how": "4K 30fps"}]}, {"code": "D2-S7", "time": "5:15 PM", "place": "Your balcony", "q": "Mountain View Resorts Araku Valley", "why": "Balcony sunset", "shots": [{"cam": "S24", "what": "Sunset time-lapse with an Araku coffee cup in front", "how": "Hyperlapse on the tripod, lock on the sky"}, {"cam": "CAN", "what": "Sunset photos and a slow video pan", "how": "Tripod, 55mm"}, {"cam": "S24", "what": "Bamboo chicken dinner close-ups", "how": "4K 30fps"}]}, {"code": "D2-EV", "time": "Night", "place": "Room", "q": "Mountain View Resorts Araku Valley", "why": "Before bed", "shots": [{"cam": "ALL", "what": "Charge Canon battery, Insta360 and S24; back up all three cards", "how": "Then wipe the lenses and lay out gloves and thermals for the morning"}, {"cam": "ALL", "what": "Set the alarm for 4:45 AM; check Madagada sunrise time", "how": ""}]}]}, {"n": "3", "scenes": [{"code": "D3-S1", "time": "5:15 to 6:45 AM", "place": "Madagada sunrise point", "q": "Madagada Viewpoint Araku", "why": "The hero shot: cloud sea sunrise", "shots": [{"cam": "360", "what": "POV riding up the narrow road at blue hour", "how": "Helmet mount"}, {"cam": "S24", "what": "Sunrise time-lapse from 20 minutes before sunrise", "how": "Hyperlapse on the tripod, exposure locked on the sky"}, {"cam": "CAN", "what": "Your silhouette at the edge with the bike, video and photos", "how": "On a rock or the bike seat, 55mm, expose for the sky"}, {"cam": "CAN", "what": "Slow pan across the cloud sea", "how": "1080p 25fps, smooth and slow"}, {"cam": "360", "what": "Held up high over the clouds for a drone-like shot", "how": "Standing still at the viewpoint only"}, {"cam": "ALL", "what": "30 seconds of ambient sound", "how": "Name it D3-S1"}]}, {"code": "D3-S2", "time": "10:00 AM", "place": "Araku Coffee Museum", "q": "Araku Coffee Museum", "why": "Coffee where it grows", "shots": [{"cam": "S24", "what": "Coffee pour in slow motion", "how": "Slow motion mode"}, {"cam": "S24", "what": "Beans close-up and your first sip", "how": "4K 30fps"}]}, {"code": "D3-S3", "time": "11:30 AM", "place": "Galikonda viewpoint", "q": "Galikonda Viewpoint", "why": "Hills forever", "shots": [{"cam": "CAN", "what": "You and the bike small against the hills, plus a thumbnail photo", "how": "Tripod, 18mm, f/8"}, {"cam": "360", "what": "Third-person ride-past with the valley behind", "how": "Selfie stick on the bike"}]}, {"code": "D3-S4", "time": "12:30 PM", "place": "Ananthagiri coffee estates", "q": "Ananthagiri coffee plantations", "why": "Estates and lunch", "shots": [{"cam": "360", "what": "Estate drive-by in POV", "how": "Helmet mount"}, {"cam": "S24", "what": "Lunch close-ups", "how": "4K 30fps"}]}, {"code": "D3-S5", "time": "2:30 PM", "place": "Borra Caves (optional)", "q": "Borra Caves", "why": "Skip if tired", "shots": [{"cam": "S24", "what": "Entrance wide and the lit rock formations", "how": "Handheld, Night video if dark"}]}, {"code": "D3-S6", "time": "5:00 PM", "place": "Damuku viewpoint", "q": "Damuku Viewpoint", "why": "Last sunset in the hills", "shots": [{"cam": "CAN", "what": "Sunset over the valley and railway line, with a train if you get lucky", "how": "Tripod, 55mm"}, {"cam": "S24", "what": "Sunset time-lapse", "how": "Hyperlapse on the mini tripod"}, {"cam": "CAN", "what": "You and the bike in silhouette, photos", "how": "Expose for the sky"}]}, {"code": "D3-EV", "time": "Night", "place": "Jungle Bells, Tyda", "q": "Jungle Bells Tyda", "why": "Before bed", "shots": [{"cam": "ALL", "what": "Charge Canon battery, Insta360 and S24; back up all three cards", "how": "Then wipe the lenses and lay out gloves and thermals for the morning"}, {"cam": "ALL", "what": "Long day tomorrow: pack the bike tonight", "how": ""}]}]}, {"n": "4", "scenes": [{"code": "D4-S1", "time": "7:15 AM", "place": "Ananthagiri ghat descent", "q": "Ananthagiri ghat road", "why": "Coming down", "shots": [{"cam": "360", "what": "Third-person down the hairpins", "how": "Selfie stick on the bike"}, {"cam": "CAN", "what": "Last tripod ride-past with the hills behind", "how": "55mm, safe spot off the road"}]}, {"code": "D4-S2", "time": "~9:00 AM", "place": "Bottom of the ghat", "q": "Anakapalli", "why": "Back in the heat", "shots": [{"cam": "S24", "what": "Unzipping the jacket, a fuel stop, the plains opening up", "how": "4K 30fps"}]}, {"code": "D4-S3", "time": "Late afternoon", "place": "NH16, Godavari crossing", "q": "Rajahmundry Godavari bridge", "why": "Highway home", "shots": [{"cam": "360", "what": "Long highway POV in golden light, and the Godavari crossing", "how": "Helmet mount"}]}, {"code": "D4-S4", "time": "6:30 PM", "place": "Home, Vijayawada", "q": "Vijayawada", "why": "The last shot", "shots": [{"cam": "S24", "what": "Engine off, odometer close-up, dusty boots, helmet down", "how": "4K 30fps, hold each 5 s"}, {"cam": "CAN", "what": "Bike parked at home, wide video and a closing photo", "how": "Tripod, 18mm"}]}]}], "footer": "Distances and times are approximate. Check Maps and the weather on the morning of each day."};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const D=[
-{id:'day-1',n:'1',r:'Vijayawada → Lambasingi',km:'~380 km',hr:'8–9 hrs',stay:'Hamsa Hill Resort',s:[
-['5:00 AM','Leave Vijayawada on NH16','Early start beats the truck traffic.',['Highway'],'Vijayawada'],
-['8:30 AM','Rajahmundry, Godavari crossing','Breakfast. Bridge and river B-roll in soft light.',['Film','Roadside'],'Rajahmundry Godavari bridge'],
-['12:00 PM','Turn off NH16 for Narsipatnam','Lunch in Narsipatnam before the climb.',['Food'],'Narsipatnam'],
-['2:30 PM','Narsipatnam to Lambasingi ghat','Best riding footage of the day: hairpins, chase cam, helmet POV.',['Film','Ghat'],'Lambasingi ghat road'],
-['4:30 PM','Check in, Hamsa Hill Resort','Get out of riding gear before the cold sets in.',['Stay'],'Hamsa Hill Resort Lambasingi'],
-['5:15 PM','Golden hour at the strawberry fields','Bike and fields shots, straight from the roadside.',['Film','Roadside'],'Lambasingi strawberry farms'],
-['7:30 PM','Bonfire at the resort','Star timelapse if the sky is clear.',['Film','Rest'],'Hamsa Hill Resort Lambasingi']],
-shots:['Side pass on the Godavari bridge','Hairpin chase-cam on the Narsipatnam ghat','Helmet POV as the air turns cold','Bonfire and star timelapse']},
-{id:'day-2',n:'2',r:'Lambasingi → Paderu → Araku',km:'~110 km',hr:'3.5–4 hrs',stay:'Mountain View Resorts',s:[
-['5:45 AM','Mist ride around Lambasingi','POV through fog on near-empty roads.',['Film','Roadside'],'Lambasingi'],
-['6:30 AM','Thajangi Reservoir at first light','Mist over water, about 6 km out. Tripod timelapse.',['Film','Short walk'],'Thajangi Reservoir'],
-['9:30 AM','Breakfast and checkout','Back up your memory cards.',['Stay'],'Hamsa Hill Resort Lambasingi'],
-['10:30 AM','Ride Lambasingi to Paderu','Coffee and pepper estates along the road. Gimbal drive-bys.',['Film','Ghat'],'Paderu'],
-['1:00 PM','Lunch in Paderu','',['Food'],'Paderu'],
-['2:30 PM','Chaparai Waterfalls','On the Paderu–Araku road. Short walk down to the rocks.',['Film','Short walk'],'Chaparai Waterfalls Araku'],
-['4:00 PM','Check in, Araku resort','Valley-view balcony room.',['Stay'],'Mountain View Resorts Araku Valley'],
-['5:15 PM','Sunset from your balcony','Easy evening. Araku coffee and bamboo chicken.',['Film','Rest'],'Araku Valley']],
-shots:['Fog POV at dawn','Reservoir timelapse as the mist lifts','Estate drive-bys with the gimbal','Balcony sunset over the valley']},
-{id:'day-3',n:'3',r:'Araku → Galikonda → Ananthagiri → Tyda',km:'~70 km',hr:'2.5 hrs + stops',stay:'Jungle Bells, Tyda',s:[
-['5:30 AM','Madagada sunrise point','Hero shot of the trip: the cloud sea. First viewpoint only.',['Film','Short walk'],'Madagada Viewpoint Araku'],
-['8:30 AM','Breakfast and checkout','',['Stay'],'Mountain View Resorts Araku Valley'],
-['10:00 AM','Araku Coffee Museum','Indoors, little walking. Coffee pour close-ups.',['Film'],'Araku Coffee Museum'],
-['11:30 AM','Galikonda viewpoint','Roadside panorama. Wide shots from the ground.',['Film','Roadside'],'Galikonda Viewpoint'],
-['12:30 PM','Ananthagiri coffee estates','Roadside B-roll, then lunch at Ananthagiri.',['Film','Food'],'Ananthagiri coffee plantations'],
-['2:30 PM','Borra Caves','Lots of steps. Skip it if you want an easy day.',['Optional','Steps'],'Borra Caves'],
-['4:00 PM','Check in, Jungle Bells, Tyda','Takes about 35 km off tomorrow.',['Stay'],'Jungle Bells Tyda'],
-['5:00 PM','Damuku viewpoint sunset','Roadside. Valley and railway line in view.',['Film','Roadside'],'Damuku Viewpoint']],
-shots:['Sunrise timelapse over the cloud sea','Coffee pour, slow motion','Galikonda wide with you and the bike small in frame','Damuku sunset with a train if you get lucky']},
-{id:'day-4',n:'4',r:'Tyda → Ananthagiri ghat → Vijayawada',km:'~430 km',hr:'9–10 hrs',stay:'Home',s:[
-['6:30 AM','Early breakfast at Tyda','',['Stay'],'Jungle Bells Tyda'],
-['7:15 AM','Descend the Ananthagiri ghat','Downhill hairpins in morning light. Last ghat footage.',['Film','Ghat'],'Ananthagiri ghat road'],
-['9:30 AM','Rejoin NH16 near Anakapalli','The highway stretch begins.',['Highway'],'Anakapalli'],
-['1:30 PM','Lunch in Rajahmundry','',['Food'],'Rajahmundry'],
-['6:30 PM','Home in Vijayawada','Aim to finish before full dark.',['Home'],'Vijayawada']],
-shots:['Downhill ghat run','Closing shot: odometer and a tired grin']}];
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let done={};try{done=JSON.parse(localStorage.getItem('ride-done')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('ride-done',JSON.stringify(done))}catch(e){}};
-const tag=t=>`<span class="tag ${t==='Film'?'film':t==='Optional'?'opt':''}">${esc(t)}</span>`;
-const tm=t=>{const [h,ap]=t.split(' ');return `${esc(h)}<i>${esc(ap)}</i>`};
-let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-let sh='';for(let i=0;i<46;i++){const x=rnd()*1200,y=440+rnd()*60+Math.sin(x/90)*8,k=.6+rnd()*.7;sh+=`<use href="#shrub" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
-document.getElementById('shrubs').innerHTML=sh;
-let pn='';for(let i=0;i<16;i++){const x=rnd()*1200,y=505+rnd()*14,k=.8+rnd()*.9;pn+=`<use href="#pine" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
-document.getElementById('pines').innerHTML=pn;
-document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}">
-<div class="dh"><span class="dn">${d.n}</span><div><small>Day ${d.n}</small><h2>${esc(d.r)}</h2></div></div>
-<div class="meta"><span><b>${esc(d.km)}</b></span><span>${esc(d.hr)} riding</span><span>Tonight: <b>${esc(d.stay)}</b></span></div>
-<ol class="stops">${d.s.map((x,i)=>{const k=d.id+'-'+i;return `<li class="stop${x[3].includes('Film')?' film':''}${done[k]?' done':''}" data-k="${k}"><span class="t">${tm(x[0])}</span><div class="body"><h3>${esc(x[1])}</h3>${x[2]?`<p>${esc(x[2])}</p>`:''}<div class="tags">${x[3].map(tag).join('')}<a class="map" href="${M(x[4])}">Map ↗</a></div></div><button class="ck" type="button" id="ck-${k}" aria-label="Mark ${esc(x[1])} done" aria-pressed="${!!done[k]}">✓</button></li>`}).join('')}</ol>
-<button type="button" class="toshoot" data-day="${d.n}">Day ${d.n} shoot list <span id="ts-${d.n}"></span></button>
-</section>`).join('');
-document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const li=b.closest('.stop'),k=li.dataset.k;done[k]=!done[k];if(!done[k])delete done[k];li.classList.toggle('done',!!done[k]);b.setAttribute('aria-pressed',!!done[k]);save()});
-document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.stop.done').forEach(li=>{li.classList.remove('done');li.querySelector('.ck').setAttribute('aria-pressed','false')})});
+const K=k=>'ride-'+R.app.slug+'-'+k;
+const load=k=>{try{return JSON.parse(localStorage.getItem(K(k))||'{}')}catch(e){return {}}};
+const store=(k,v)=>{try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}};
+if(R.colors)for(const [k,v] of Object.entries(R.colors))document.documentElement.style.setProperty('--'+k,v);
 
-const DEV={'360':'Insta360','CAN':'Canon 1300D','S24':'Galaxy S24','ALL':'All gear'};
-const EVE=['ALL','Charge Canon battery, Insta360 and S24; back up all three cards','Then wipe the lenses and lay out gloves and thermals for the morning'];
-const S=[
-{n:'1',sc:[
-['D1-S1','4:45 AM','Home, Vijayawada','Vijayawada','Gear-up in the dark',[
-['S24','Close-ups: gloves on, helmet buckle, key turn, headlight on','4K 30fps, hold each 5 s'],
-['CAN','Wide of you gearing up beside the bike','Tripod, 18mm, ISO up to 1600 in the dark'],
-['360','Engine start in POV, then leave it rolling as you ride out','Helmet mount; start recording before the engine']]],
-['D1-S2','5:00 to 7:30 AM','NH16, first safe pull-off after sunrise','NH16 Vijayawada Eluru','Empty highway at dawn',[
-['360','Sunrise over the fields in POV','Helmet; record in 5 minute chunks'],
-['CAN','Ride-past with the sun behind you','Tripod at a safe lay-by, ride away, turn, ride past twice'],
-['S24','Vertical clip of the bike against the dawn sky','For the reels']]],
-['D1-S3','8:30 AM','Rajahmundry','Rajahmundry Godavari bridge','Breakfast and the Godavari',[
-['S24','Chai pour and breakfast close-ups','Slow motion mode for the pour'],
-['360','Godavari bridge crossing, third-person','Selfie stick clamped to the bike; set up before the bridge, no stopping on it'],
-['CAN','River wide from a safe spot, plus a photo','Tripod, 18mm']]],
-['D1-S4','2:30 PM','Narsipatnam to Lambasingi ghat','Lambasingi ghat road','The ghat climb',[
-['360','Third-person through the hairpins: the key riding shot','Selfie stick on the bike; record the whole climb'],
-['CAN','Tripod at one hairpin: ride up, come back, ride up again','55mm, from the outside of the bend, off the road'],
-['S24','Hands and gear shifts, quick handheld cutaways at a stop','4K 30fps']]],
-['D1-S5','~4:00 PM','Top of the ghat','Lambasingi','The cold arrives',[
-['S24','Weather app or temperature close-up; zipping the jacket','4K 30fps'],
-['CAN','First view over the hills, video wide plus a thumbnail photo','Tripod, 18mm, f/8'],
-['ALL','30 seconds of ambient sound on the S24 voice recorder','Name it D1-S5']]],
-['D1-S6','4:30 PM','Hamsa Hill Resort','Hamsa Hill Resort Lambasingi','Arrival',[
-['360','Ride in through the gate, helmet off','Helmet mount'],
-['S24','Room or balcony reveal: walk in and open the curtain; pool wide','4K 30fps, slow steady walk']]],
-['D1-S7','5:15 PM','Strawberry fields, Lambasingi','Lambasingi strawberry farms','Golden hour',[
-['CAN','Silhouette of you and the bike against the low sun, video and photos','Tripod, 55mm, expose for the sky'],
-['S24','Strawberry close-ups; picking one in slow motion','Slow motion mode'],
-['S24','Vertical walk back to the bike','For the reels']]],
-['D1-S8','7:30 PM','Resort bonfire','Hamsa Hill Resort Lambasingi','Bonfire and stars',[
-['S24','Flames and hands warming in slow motion','Slow motion mode'],
-['CAN','Star photos if the sky is clear','18mm, f/3.5, 15 s, ISO 3200, 2 s self-timer'],
-['S24','Night sky time-lapse','Hyperlapse on the tripod, 20 minutes']]],
-['D1-EV','Night','Room','Hamsa Hill Resort Lambasingi','Before bed',[EVE.slice()]]]},
-{n:'2',sc:[
-['D2-S1','5:45 AM','Roads around Lambasingi','Lambasingi','Fog ride',[
-['CAN','Your headlight coming out of the fog towards the camera: the key shot','Tripod off the roadside, manual focus on the road, 1080p 25fps'],
-['360','Fog POV on the empty road','Helmet mount'],
-['S24','Your breath in the cold air, close-up','4K 30fps']]],
-['D2-S2','6:30 AM','Thajangi Reservoir','Thajangi Reservoir','Mist on the water',[
-['S24','Mist lifting off the water','Hyperlapse on the tripod, 15 minutes, exposure locked'],
-['CAN','Wide of you sitting by the water with chai, video and photos','Canon on the bike seat or a rock, 18mm'],
-['ALL','30 seconds of ambient sound','Name it D2-S2']]],
-['D2-S3','9:30 AM','Resort','Hamsa Hill Resort Lambasingi','Packing up',[
-['S24','Strapping luggage, boots on, map on the phone: quick cuts','4K 30fps, 3 s each']]],
-['D2-S4','10:30 AM','Lambasingi to Paderu estates','Paderu','Coffee and pepper country',[
-['360','Third-person between estate rows','Selfie stick on the bike'],
-['CAN','Ride-past between estate rows','Tripod, 55mm'],
-['S24','Coffee cherries and pepper vines close-up','4K 30fps; ask before filming people']]],
-['D2-S5','2:30 PM','Chaparai Waterfalls','Chaparai Waterfalls Araku','Water over rocks',[
-['S24','Water over the rocks in slow motion','Slow motion mode'],
-['CAN','Wide with the bike parked near the falls','Tripod, 18mm, f/11']]],
-['D2-S6','4:00 PM','Mountain View Resorts, Araku','Mountain View Resorts Araku Valley','Arrival',[
-['360','Ride in, helmet off','Helmet mount'],
-['S24','Balcony reveal over the valley','4K 30fps']]],
-['D2-S7','5:15 PM','Your balcony','Mountain View Resorts Araku Valley','Balcony sunset',[
-['S24','Sunset time-lapse with an Araku coffee cup in front','Hyperlapse on the tripod, lock on the sky'],
-['CAN','Sunset photos and a slow video pan','Tripod, 55mm'],
-['S24','Bamboo chicken dinner close-ups','4K 30fps']]],
-['D2-EV','Night','Room','Mountain View Resorts Araku Valley','Before bed',[EVE.slice(),['ALL','Set the alarm for 4:45 AM; check Madagada sunrise time','']]]]},
-{n:'3',sc:[
-['D3-S1','5:15 to 6:45 AM','Madagada sunrise point','Madagada Viewpoint Araku','The hero shot: cloud sea sunrise',[
-['360','POV riding up the narrow road at blue hour','Helmet mount'],
-['S24','Sunrise time-lapse from 20 minutes before sunrise','Hyperlapse on the tripod, exposure locked on the sky'],
-['CAN','Your silhouette at the edge with the bike, video and photos','On a rock or the bike seat, 55mm, expose for the sky'],
-['CAN','Slow pan across the cloud sea','1080p 25fps, smooth and slow'],
-['360','Held up high over the clouds for a drone-like shot','Standing still at the viewpoint only'],
-['ALL','30 seconds of ambient sound','Name it D3-S1']]],
-['D3-S2','10:00 AM','Araku Coffee Museum','Araku Coffee Museum','Coffee where it grows',[
-['S24','Coffee pour in slow motion','Slow motion mode'],
-['S24','Beans close-up and your first sip','4K 30fps']]],
-['D3-S3','11:30 AM','Galikonda viewpoint','Galikonda Viewpoint','Hills forever',[
-['CAN','You and the bike small against the hills, plus a thumbnail photo','Tripod, 18mm, f/8'],
-['360','Third-person ride-past with the valley behind','Selfie stick on the bike']]],
-['D3-S4','12:30 PM','Ananthagiri coffee estates','Ananthagiri coffee plantations','Estates and lunch',[
-['360','Estate drive-by in POV','Helmet mount'],
-['S24','Lunch close-ups','4K 30fps']]],
-['D3-S5','2:30 PM','Borra Caves (optional)','Borra Caves','Skip if tired',[
-['S24','Entrance wide and the lit rock formations','Handheld, Night video if dark']]],
-['D3-S6','5:00 PM','Damuku viewpoint','Damuku Viewpoint','Last sunset in the hills',[
-['CAN','Sunset over the valley and railway line, with a train if you get lucky','Tripod, 55mm'],
-['S24','Sunset time-lapse','Hyperlapse on the mini tripod'],
-['CAN','You and the bike in silhouette, photos','Expose for the sky']]],
-['D3-EV','Night','Jungle Bells, Tyda','Jungle Bells Tyda','Before bed',[EVE.slice(),['ALL','Long day tomorrow: pack the bike tonight','']]]]},
-{n:'4',sc:[
-['D4-S1','7:15 AM','Ananthagiri ghat descent','Ananthagiri ghat road','Coming down',[
-['360','Third-person down the hairpins','Selfie stick on the bike'],
-['CAN','Last tripod ride-past with the hills behind','55mm, safe spot off the road']]],
-['D4-S2','~9:00 AM','Bottom of the ghat','Anakapalli','Back in the heat',[
-['S24','Unzipping the jacket, a fuel stop, the plains opening up','4K 30fps']]],
-['D4-S3','Late afternoon','NH16, Godavari crossing','Rajahmundry Godavari bridge','Highway home',[
-['360','Long highway POV in golden light, and the Godavari crossing','Helmet mount']]],
-['D4-S4','6:30 PM','Home, Vijayawada','Vijayawada','The last shot',[
-['S24','Engine off, odometer close-up, dusty boots, helmet down','4K 30fps, hold each 5 s'],
-['CAN','Bike parked at home, wide video and a closing photo','Tripod, 18mm']]]]}];
-let sd={};try{sd=JSON.parse(localStorage.getItem('ride-shots')||'{}')}catch(e){}
-const ssave=()=>{try{localStorage.setItem('ride-shots',JSON.stringify(sd))}catch(e){}};
-const allKeys=[];
-document.getElementById('sdays').innerHTML=S.map(d=>`<section class="wrap day" id="sd-${d.n}">
-<div class="dh"><span class="dn">${d.n}</span><div><small>Day ${d.n}</small><h2>Day ${d.n} shots</h2></div><span class="dcount" id="dc-${d.n}"></span></div>
-${d.sc.map(c=>`<div class="scene"><div class="sh"><b>${esc(c[0].replace(/^D\d-/,''))}</b><h3>${esc(c[2])}</h3><span class="when">${esc(c[1])}</span><a class="map" href="${M(c[3])}">Map ↗</a><span class="why">${esc(c[4])}</span></div>
-${c[5].map((x,i)=>{const k=c[0]+'-'+i;allKeys.push([d.n,k]);return `<div class="shot${sd[k]?' done':''}" data-k="${k}"><div><span class="dev d${x[0]}">${esc(DEV[x[0]])}</span><p>${esc(x[1])}</p>${x[2]?`<small>${esc(x[2])}</small>`:''}</div><button class="ck" type="button" id="sk-${k}" aria-label="Mark shot done" aria-pressed="${!!sd[k]}">✓</button></div>`}).join('')}</div>`).join('')}
+/* hero */
+const scene=R.hero.scene==='coast'?'coast':'hills';
+$(scene==='coast'?'scene-hills':'scene-coast').remove();
+let sd0=7;const rnd=()=>(sd0=sd0*16807%2147483647)/2147483647;
+if(scene==='hills'){
+let a='';for(let i=0;i<46;i++){const x=rnd()*1200,y=440+rnd()*60+Math.sin(x/90)*8,k=.6+rnd()*.7;a+=`<use href="#shrub" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+$('shrubs').innerHTML=a;
+let b='';for(let i=0;i<16;i++){const x=rnd()*1200,y=505+rnd()*14,k=.8+rnd()*.9;b+=`<use href="#pine" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+$('pines').innerHTML=b;
+}else{
+let w='';for(let i=0;i<40;i++){const x=rnd()*1200,y=390+rnd()*70,l=20+rnd()*50;w+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} h${l.toFixed(0)}" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`}
+$('waves').innerHTML=w;
+let p='';[[90,505,1],[210,512,.8],[960,500,1.1],[1090,508,.85],[520,512,.7]].forEach(([x,y,k])=>{p+=`<use href="#palm" transform="translate(${x} ${y}) scale(${k})"/>`});
+$('palms').innerHTML=p;
+$('road').setAttribute('stroke','#5b4a36');
+}
+$('kicker').textContent=R.hero.kicker;$('htitle').textContent=R.hero.title;$('hsub').textContent=R.hero.sub;
+$('strip').innerHTML=R.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')+`<a class="go" href="${esc(R.route)}">Full route in Maps ↗</a>`;
+$('foottext').textContent=R.footer||'Distances and times are approximate. Check Maps and the weather on the morning of each day.';
+
+/* plan */
+let done=load('done');
+const tag=t=>`<span class="tag ${t==='Film'?'film':t==='Optional'?'opt':''}">${esc(t)}</span>`;
+const tm=t=>{const i=t.lastIndexOf(' ');return i>0&&/^(AM|PM)$/i.test(t.slice(i+1))?`${esc(t.slice(0,i))}<i>${esc(t.slice(i+1))}</i>`:esc(t)};
+$('days').innerHTML=R.days.map(d=>`<section class="day" id="day-${d.n}">
+<div class="dh"><span class="dn">${esc(d.n)}</span><div><small>Day ${esc(d.n)}</small><h2>${esc(d.route)}</h2></div></div>
+<div class="meta"><span><b>${esc(d.km)}</b></span><span>${esc(d.hrs)} riding</span><span>Tonight: <b>${esc(d.stay)}</b></span></div>
+<ol class="stops">${d.stops.map((x,i)=>{const k='d'+d.n+'-'+i;return `<li class="stop${x.tags.includes('Film')?' film':''}${done[k]?' done':''}" data-k="${k}"><span class="t">${tm(x.time)}</span><div class="body"><h3>${esc(x.name)}</h3>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="tags">${x.tags.map(tag).join('')}<a class="map" href="${M(x.q)}">Map ↗</a></div></div><button class="ck" type="button" id="ck-${k}" aria-label="Mark ${esc(x.name)} done" aria-pressed="${!!done[k]}">✓</button></li>`}).join('')}</ol>
+<button type="button" class="toshoot" data-day="${esc(d.n)}">Day ${esc(d.n)} shoot list <span id="ts-${esc(d.n)}"></span></button>
+</section>`).join('');
+$('staylist').innerHTML=R.stays.map(s=>`<div class="stay"><small>${esc(s.night)}</small><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><a href="${M(s.q)}">Map ↗</a></div>`).join('');
+$('notelist').innerHTML=R.notes.map(n=>`<div class="note"><h3>${esc(n.h)}</h3>${n.items?`<ul>${n.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:`<p>${esc(n.p)}</p>`}</div>`).join('');
+$('days').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const li=b.closest('.stop'),k=li.dataset.k;if(done[k])delete done[k];else done[k]=1;li.classList.toggle('done',!!done[k]);b.setAttribute('aria-pressed',!!done[k]);store('done',done)});
+$('reset').addEventListener('click',()=>{done={};store('done',done);document.querySelectorAll('.stop.done').forEach(li=>{li.classList.remove('done');li.querySelector('.ck').setAttribute('aria-pressed','false')})});
+
+/* shoot */
+const devs=R.kit.map(c=>c.id);
+const dcls=id=>id==='ALL'?'cA':'c'+Math.max(0,devs.indexOf(id));
+const dname=id=>id==='ALL'?'All gear':(R.kit.find(c=>c.id===id)||{label:id}).label;
+$('kitlist').innerHTML=R.kit.map(c=>`<div class="kitc"><span class="dev ${dcls(c.id)}">${esc(c.label)}</span><h3>${esc(c.role)}</h3><p>${esc(c.use)}</p><ul>${c.settings.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
+let sd=load('shots');const allKeys=[];
+$('sdays').innerHTML=R.shoot.map(d=>`<section class="wrap day" id="sd-${esc(d.n)}">
+<div class="dh"><span class="dn">${esc(d.n)}</span><div><small>Day ${esc(d.n)}</small><h2>Day ${esc(d.n)} shots</h2></div><span class="dcount" id="dc-${esc(d.n)}"></span></div>
+${d.scenes.map(c=>`<div class="scene"><div class="sh"><b>${esc(c.code.replace(/^D\d+-/,''))}</b><h3>${esc(c.place)}</h3><span class="when">${esc(c.time)}</span><a class="map" href="${M(c.q)}">Map ↗</a><span class="why">${esc(c.why)}</span></div>
+${c.shots.map((x,i)=>{const k=c.code+'-'+i;allKeys.push([d.n,k]);return `<div class="shot${sd[k]?' done':''}" data-k="${esc(k)}"><div><span class="dev ${dcls(x.cam)}">${esc(dname(x.cam))}</span><p>${esc(x.what)}</p>${x.how?`<small>${esc(x.how)}</small>`:''}</div><button class="ck" type="button" id="sk-${esc(k)}" aria-label="Mark shot done" aria-pressed="${!!sd[k]}">✓</button></div>`}).join('')}</div>`).join('')}
 </section>`).join('');
 const counts=()=>{let t=0,dn=0;const per={};allKeys.forEach(([n,k])=>{per[n]=per[n]||[0,0];per[n][1]++;t++;if(sd[k]){per[n][0]++;dn++}});
-Object.keys(per).forEach(n=>{const a=document.getElementById('dc-'+n),b=document.getElementById('ts-'+n);if(a)a.textContent=per[n][0]+' / '+per[n][1]+' shots';if(b)b.textContent=per[n][0]+' / '+per[n][1]+' →'});
-document.getElementById('pnum').textContent=dn+' of '+t+' shots done';document.getElementById('pbar').style.width=(t?dn/t*100:0)+'%'};
+Object.keys(per).forEach(n=>{const a=$('dc-'+n),b=$('ts-'+n);if(a)a.textContent=per[n][0]+' / '+per[n][1]+' shots';if(b)b.textContent=per[n][0]+' / '+per[n][1]+' →'});
+$('pnum').textContent=dn+' of '+t+' shots done';$('pbar').style.width=(t?dn/t*100:0)+'%'};
 counts();
-document.getElementById('sdays').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const r=b.closest('.shot'),k=r.dataset.k;if(sd[k])delete sd[k];else sd[k]=1;r.classList.toggle('done',!!sd[k]);b.setAttribute('aria-pressed',!!sd[k]);ssave();counts()});
-document.getElementById('reset2').addEventListener('click',()=>{sd={};ssave();document.querySelectorAll('.shot.done').forEach(r=>{r.classList.remove('done');r.querySelector('.ck').setAttribute('aria-pressed','false')});counts()});
+$('sdays').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const r=b.closest('.shot'),k=r.dataset.k;if(sd[k])delete sd[k];else sd[k]=1;r.classList.toggle('done',!!sd[k]);b.setAttribute('aria-pressed',!!sd[k]);store('shots',sd);counts()});
+$('reset2').addEventListener('click',()=>{sd={};store('shots',sd);document.querySelectorAll('.shot.done').forEach(r=>{r.classList.remove('done');r.querySelector('.ck').setAttribute('aria-pressed','false')});counts()});
 
-const nav=document.getElementById('nav'),plan=document.getElementById('plan'),shoot=document.getElementById('shoot');
+/* modes and nav */
+const nav=$('nav'),plan=$('plan'),shoot=$('shoot');
 let links=[];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));const a=links.find(a=>a.dataset.id===en.target.id);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-8,behavior:'smooth'})}})},{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('#days .day,#stays,#notes,#kit,#sdays .day').forEach(el=>io.observe(el));
 const setMode=(m,jump)=>{plan.hidden=m!=='plan';shoot.hidden=m!=='shoot';
 document.querySelectorAll('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
-nav.innerHTML=m==='plan'?D.map(d=>`<a href="#${d.id}" data-id="${d.id}">Day ${d.n}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>'
-:'<a href="#kit" data-id="kit">Cameras</a>'+S.map(d=>`<a href="#sd-${d.n}" data-id="sd-${d.n}">Day ${d.n}</a>`).join('');
-links=[...nav.querySelectorAll('a')];try{localStorage.setItem('ride-mode',m)}catch(e){}
-if(jump){const t=document.getElementById(jump);if(t)t.scrollIntoView()}else window.scrollTo(0,0)};
+nav.innerHTML=m==='plan'?R.days.map(d=>`<a href="#day-${esc(d.n)}" data-id="day-${esc(d.n)}">Day ${esc(d.n)}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>'
+:'<a href="#kit" data-id="kit">Cameras</a>'+R.shoot.map(d=>`<a href="#sd-${esc(d.n)}" data-id="sd-${esc(d.n)}">Day ${esc(d.n)}</a>`).join('');
+links=[...nav.querySelectorAll('a')];try{localStorage.setItem(K('mode'),m)}catch(e){}
+if(jump){const t=$(jump);if(t)t.scrollIntoView()}else window.scrollTo(0,0)};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
-document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.toshoot');if(b)setMode('shoot','sd-'+b.dataset.day)});
-let m0='plan';try{m0=localStorage.getItem('ride-mode')||'plan'}catch(e){}
+$('days').addEventListener('click',e=>{const b=e.target.closest('.toshoot');if(b)setMode('shoot','sd-'+b.dataset.day)});
+let m0='plan';try{m0=localStorage.getItem(K('mode'))||'plan'}catch(e){}
 const h=location.hash.slice(1);if(h==='kit'||h.startsWith('sd-'))m0='shoot';else if(h.startsWith('day-')||h==='stays'||h==='notes')m0='plan';
 setMode(m0,h||null);
-
 }
 </script>
 </body>

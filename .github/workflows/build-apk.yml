@@ -22,14 +22,15 @@ jobs:
         run: gradle -p android assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: araku-ride-apk
+          name: ride-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: Save APK to repo
         run: |
           mkdir -p apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk/Araku-Ride.apk
+          FILE=$(grep '^file=' android/ride.properties | cut -d= -f2 | tr -d '\r')
+          cp android/app/build/outputs/apk/debug/app-debug.apk "apk/$FILE.apk"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apk/Araku-Ride.apk
-          git commit -m "Update APK [skip ci]" || echo "No change"
+          git add apk/
+          git commit -m "Build $FILE.apk [skip ci]" || echo "No change"
           git push
