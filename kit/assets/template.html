@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<!--FONTS-->
+<style>
+/* VOICE everyday travel, warm and outdoorsy, readable at a chai stop
+   IDEA a travel poster that opens into a rider's roadbook and a shoot checklist
+   PICTURE a layered landscape (hills or coast) with a winding road, a rider and the sun
+   COLOUR set per ride in the data: ground green or sea, a sunrise accent, white page
+   TYPE Big Shoulders Display for headings and times, DM Sans for text
+   LAYOUT poster band, figure strip, sticky plan/shoot toggle with day chips, stacked day cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1712);--card:light-dark(#f2f6f1,#15231c);--ink:light-dark(#13241b,#eaf2ec);--soft:light-dark(#4f6559,#a3b8ab);--line:light-dark(#d4e0d6,#2a3e33);--g:#1f4a36;--gd:#143426;--mari:#f2a234;--acc:light-dark(#b8650a,#f2a234)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;letter-spacing:.005em}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.poster{position:relative;background:var(--gd);color:#fff;overflow:hidden;min-height:clamp(600px,52vw,620px);display:grid;align-content:start}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.ptxt{position:relative;padding-top:clamp(28px,5vw,48px)}
+.ptxt small{display:block;font-weight:500;font-size:15px;color:#ffe3b8;margin-bottom:6px;text-shadow:0 1px 8px rgba(10,30,30,.4)}
+.ptxt h1{font-size:clamp(52px,8vw,84px);color:#fff;max-width:11ch;line-height:.92;text-shadow:0 2px 12px rgba(10,40,30,.35)}
+.ptxt p{text-shadow:0 1px 8px rgba(10,40,30,.4);margin:12px 0 0;max-width:30ch;font-size:17px;color:#f4f1e6}
+.bike{animation:ride 16s linear infinite}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+<header class="poster">
+<svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+    <g id="shrub"><ellipse cx="0" cy="0" rx="13" ry="8" fill="#2f6b4a"/><ellipse cx="-3" cy="-3" rx="7" ry="4" fill="#3f8a5e"/></g>
+    <g id="pine"><path d="M0-46 L13-8 H5 L16 14 H-16 L-5-8 H-13Z" fill="#0e2a1e"/><rect x="-2" y="14" width="4" height="8" fill="#0e2a1e"/></g>
+    <g id="palm"><path d="M0 0 C4-30 2-60 -6-92" stroke="#3a2a1a" stroke-width="6" fill="none"/><path d="M-6-92 C-30-100 -50-90 -62-74 M-6-92 C-26-112 -48-114 -60-108 M-6-92 C10-112 34-114 48-104 M-6-92 C18-100 40-92 50-76 M-6-92 C-4-116 6-126 16-128" stroke="#174a3a" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+  </defs>
+  <g id="scene-hills">
+    <linearGradient id="skyH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6a63"/><stop offset=".55" stop-color="#e9a65a"/><stop offset="1" stop-color="#f7d79a"/></linearGradient>
+    <rect width="1200" height="620" fill="url(#skyH)"/>
+    <circle cx="740" cy="330" r="140" fill="url(#glow)"/>
+    <circle cx="740" cy="335" r="58" fill="#f2a234"/>
+    <path d="M0 360 C150 300 260 330 380 295 S620 320 740 285 S980 320 1080 290 S1170 300 1200 292 V620 H0Z" fill="#7aa38a" opacity=".75"/>
+    <rect y="318" width="1200" height="60" fill="url(#fog)"/>
+    <path d="M0 405 C120 370 240 392 360 360 S600 395 720 365 S940 392 1060 358 S1170 372 1200 366 V620 H0Z" fill="#4c7d62"/>
+    <rect y="372" width="1200" height="56" fill="url(#fog)" opacity=".8"/>
+    <path d="M0 455 C160 420 300 448 460 414 S720 452 880 425 S1100 446 1200 420 V620 H0Z" fill="#2a5a41"/>
+    <g id="shrubs"></g>
+    <path d="M0 520 C180 492 340 515 520 488 S820 520 1000 492 S1140 505 1200 498 V620 H0Z" fill="#143426"/>
+    <g id="pines"></g>
+  </g>
+  <g id="scene-coast">
+    <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6f8b"/><stop offset=".6" stop-color="#f0b46a"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d93b5"/><stop offset="1" stop-color="#16506d"/></linearGradient>
+    <rect width="1200" height="620" fill="url(#skyC)"/>
+    <circle cx="740" cy="360" r="150" fill="url(#glow)"/>
+    <circle cx="740" cy="372" r="60" fill="#f2a234"/>
+    <rect y="372" width="1200" height="248" fill="url(#sea)"/>
+    <g id="waves"></g>
+    <path d="M0 470 C200 455 380 478 560 462 S900 480 1200 458 V620 H0Z" fill="#e8d3a6"/>
+    <path d="M0 520 C220 505 420 525 640 510 S980 528 1200 508 V620 H0Z" fill="#d2b57e"/>
+    <g id="palms"></g>
+  </g>
+  <path id="road" d="M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512" fill="none" stroke="#d7b98a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="12 14" opacity=".8"/>
+  <g class="bike" style="offset-path:path('M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512');offset-rotate:auto">
+    <g transform="translate(-16,-18)"><circle cx="5" cy="12" r="5" fill="#111"/><circle cx="28" cy="12" r="5" fill="#111"/><path d="M5 12 L14 5 L23 5 L28 12" stroke="#f2a234" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M14 5 L17 -3" stroke="#111" stroke-width="3"/><circle cx="18" cy="-6" r="3.6" fill="#f2a234"/></g>
+  </g>
+</svg>
+<div class="wrap ptxt">
+  <small id="kicker"></small>
+  <h1 id="htitle"></h1>
+  <p id="hsub"></p>
+</div>
+</header>
+
+<style>
+.strip{background:var(--g);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px 24px;align-items:center;padding-block:14px}
+.strip b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1;color:var(--mari);white-space:nowrap}
+.strip span{font-size:13px;color:#d8e7dd}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--mari);color:#1b1206;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+@media(max-width:640px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.go{grid-column:1/-1;justify-content:center}}
+</style>
+<div class="strip"><div class="wrap" id="strip"></div></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;gap:8px;align-items:center;padding-block:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.seg{flex:none;display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
+.seg button{min-height:38px;border:0;background:none;padding:0 13px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--mari);color:#1b1206}
+.seg button:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+.nav a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav a.on{background:var(--g);color:#fff}
+</style>
+<nav class="nav"><div class="wrap navrow"><div class="seg" role="tablist"><button type="button" id="m-plan" data-m="plan" role="tab">Ride plan</button><button type="button" id="m-shoot" data-m="shoot" role="tab">Shoot list</button></div><div class="chips" id="nav"></div></div></nav>
+
+<style>
+.day{padding-block:30px 8px}
+.dh{display:flex;align-items:flex-end;gap:14px}
+.dn{flex:none;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:64px;line-height:.8;color:var(--acc)}
+.dh h2{font-size:clamp(26px,5.4vw,36px)}
+.dh small{display:block;font-size:14px;color:var(--soft);font-weight:500;margin-bottom:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.meta span{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.meta b{font-weight:700}
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:0 12px;align-items:start}
+.stop .t{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:21px;line-height:1;padding-top:16px;text-align:right;white-space:nowrap}
+.stop .t i{display:block;font-style:normal;font-size:13px;font-family:"DM Sans",sans-serif;font-weight:500;color:var(--soft)}
+.body{position:relative;border-left:2px dashed var(--line);padding:14px 0 16px 18px}
+.body::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.stop.film .body::before{border-color:var(--mari)}
+.stop:first-child .body{border-image:linear-gradient(transparent 22px,var(--line) 22px) 1}
+.stop:last-child .body{border-image:linear-gradient(var(--line) 22px,transparent 22px) 1}
+.body h3{font-size:17px;font-weight:700;line-height:1.3}
+.body p{margin:3px 0 7px;color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:13px;padding:2px 9px;border-radius:6px;background:var(--card);white-space:nowrap}
+.tag.film{background:var(--mari);color:#1b1206;font-weight:700}
+.tag.opt{border:1px dashed var(--soft);background:none}
+.map{font-size:13px;text-decoration:none;font-weight:700;white-space:nowrap;padding:4px 2px}
+.ck{margin-top:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:transparent;font-size:20px;font-weight:700}
+.ck:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.stop.done .ck{background:var(--g);border-color:var(--g);color:#fff}
+.stop.done h3{text-decoration:line-through;text-decoration-color:var(--soft)}
+.toshoot{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin:14px 0 4px;padding:0 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+.toshoot span{color:var(--acc);white-space:nowrap}
+@media(max-width:480px){.stop{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 8px}.dn{font-size:52px}}
+.sec{padding-block:34px 10px}
+.sec h2{font-size:clamp(30px,6vw,40px);margin-bottom:14px}
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.stay{background:var(--g);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.stay small{color:var(--mari);font-weight:700;font-size:13px}
+.stay h3{font-size:19px;margin:4px 0 6px}
+.stay p{margin:0 0 10px;font-size:15px;color:#dbe8df;flex:1}
+.stay a{color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{background:var(--card);border-radius:14px;padding:14px 16px}
+.note h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.note p,.note li{font-size:15px;margin:0}
+.note ul{margin:0;padding-left:18px}
+@media(max-width:600px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="plan">
+<main class="wrap" id="days"></main>
+<section class="wrap sec" id="stays"><h2>Where you sleep</h2><div class="stays" id="staylist"></div></section>
+<section class="wrap sec" id="notes"><h2>Before you ride</h2><div class="notes" id="notelist"></div></section>
+</div>
+
+<style>
+.lead{margin:0 0 14px;color:var(--soft);font-size:16px}
+.prog{height:10px;border-radius:99px;background:var(--card);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--mari);transition:width .3s}
+.pnum{font-size:14px;font-weight:700}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.kitc{background:var(--card);border-radius:14px;padding:14px 16px}
+.kitc h3{font-size:17px;font-weight:700;margin:6px 0 4px}
+.kitc p{margin:0 0 6px;font-size:15px}
+.kitc ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
+.dev{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.dev.c0{background:var(--mari);color:#1b1206}
+.dev.c1{background:var(--g);color:#fff}
+.dev.c2{border:1.5px solid var(--ink);color:var(--ink)}
+.dev.c3{background:#6b4fa0;color:#fff}
+.dev.cA{background:var(--card);color:var(--soft)}
+.scene{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);padding:10px 14px}
+.sh b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;color:var(--acc)}
+.sh h3{font-size:16px;font-weight:700;flex:1 1 12em}
+.sh .when{font-size:13px;color:var(--soft);white-space:nowrap}
+.sh .why{flex-basis:100%;font-size:14px;color:var(--soft)}
+.shot{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}
+.shot p{margin:4px 0 0;font-size:15px;font-weight:500}
+.shot small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.shot .ck{margin:0}
+.shot.done .ck{background:var(--g);border-color:var(--g);color:#fff}
+.shot.done p{text-decoration:line-through;text-decoration-color:var(--soft);color:var(--soft)}
+.dcount{margin-left:auto;font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.foot{padding-block:26px 44px;font-size:13px;color:var(--soft)}
+.reset{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+</style>
+<div id="shoot" hidden>
+<section class="wrap sec" id="kit">
+  <h2>Shoot list</h2>
+  <p class="lead">Every shot, by place. Tick each one as you get it, before you leave the spot.</p>
+  <div class="pnum" id="pnum"></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="kit" id="kitlist"></div>
+</section>
+<div id="sdays"></div>
+</div>
+
+<footer class="wrap foot">
+  <span id="foottext"></span>
+  <br><button class="reset" id="reset" type="button">Clear ride plan ticks</button> <button class="reset" id="reset2" type="button">Clear shoot list ticks</button>
+</footer>
+
+<script>
+{
+const R=/*RIDE_DATA*/null;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const K=k=>'ride-'+R.app.slug+'-'+k;
+const load=k=>{try{return JSON.parse(localStorage.getItem(K(k))||'{}')}catch(e){return {}}};
+const store=(k,v)=>{try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}};
+if(R.colors)for(const [k,v] of Object.entries(R.colors))document.documentElement.style.setProperty('--'+k,v);
+
+/* hero */
+const scene=R.hero.scene==='coast'?'coast':'hills';
+$(scene==='coast'?'scene-hills':'scene-coast').remove();
+let sd0=7;const rnd=()=>(sd0=sd0*16807%2147483647)/2147483647;
+if(scene==='hills'){
+let a='';for(let i=0;i<46;i++){const x=rnd()*1200,y=440+rnd()*60+Math.sin(x/90)*8,k=.6+rnd()*.7;a+=`<use href="#shrub" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+$('shrubs').innerHTML=a;
+let b='';for(let i=0;i<16;i++){const x=rnd()*1200,y=505+rnd()*14,k=.8+rnd()*.9;b+=`<use href="#pine" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+$('pines').innerHTML=b;
+}else{
+let w='';for(let i=0;i<40;i++){const x=rnd()*1200,y=390+rnd()*70,l=20+rnd()*50;w+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} h${l.toFixed(0)}" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`}
+$('waves').innerHTML=w;
+let p='';[[90,505,1],[210,512,.8],[960,500,1.1],[1090,508,.85],[520,512,.7]].forEach(([x,y,k])=>{p+=`<use href="#palm" transform="translate(${x} ${y}) scale(${k})"/>`});
+$('palms').innerHTML=p;
+$('road').setAttribute('stroke','#5b4a36');
+}
+$('kicker').textContent=R.hero.kicker;$('htitle').textContent=R.hero.title;$('hsub').textContent=R.hero.sub;
+$('strip').innerHTML=R.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')+`<a class="go" href="${esc(R.route)}">Full route in Maps ↗</a>`;
+$('foottext').textContent=R.footer||'Distances and times are approximate. Check Maps and the weather on the morning of each day.';
+
+/* plan */
+let done=load('done');
+const tag=t=>`<span class="tag ${t==='Film'?'film':t==='Optional'?'opt':''}">${esc(t)}</span>`;
+const tm=t=>{const i=t.lastIndexOf(' ');return i>0&&/^(AM|PM)$/i.test(t.slice(i+1))?`${esc(t.slice(0,i))}<i>${esc(t.slice(i+1))}</i>`:esc(t)};
+$('days').innerHTML=R.days.map(d=>`<section class="day" id="day-${d.n}">
+<div class="dh"><span class="dn">${esc(d.n)}</span><div><small>Day ${esc(d.n)}</small><h2>${esc(d.route)}</h2></div></div>
+<div class="meta"><span><b>${esc(d.km)}</b></span><span>${esc(d.hrs)} riding</span><span>Tonight: <b>${esc(d.stay)}</b></span></div>
+<ol class="stops">${d.stops.map((x,i)=>{const k='d'+d.n+'-'+i;return `<li class="stop${x.tags.includes('Film')?' film':''}${done[k]?' done':''}" data-k="${k}"><span class="t">${tm(x.time)}</span><div class="body"><h3>${esc(x.name)}</h3>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="tags">${x.tags.map(tag).join('')}<a class="map" href="${M(x.q)}">Map ↗</a></div></div><button class="ck" type="button" id="ck-${k}" aria-label="Mark ${esc(x.name)} done" aria-pressed="${!!done[k]}">✓</button></li>`}).join('')}</ol>
+<button type="button" class="toshoot" data-day="${esc(d.n)}">Day ${esc(d.n)} shoot list <span id="ts-${esc(d.n)}"></span></button>
+</section>`).join('');
+$('staylist').innerHTML=R.stays.map(s=>`<div class="stay"><small>${esc(s.night)}</small><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><a href="${M(s.q)}">Map ↗</a></div>`).join('');
+$('notelist').innerHTML=R.notes.map(n=>`<div class="note"><h3>${esc(n.h)}</h3>${n.items?`<ul>${n.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:`<p>${esc(n.p)}</p>`}</div>`).join('');
+$('days').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const li=b.closest('.stop'),k=li.dataset.k;if(done[k])delete done[k];else done[k]=1;li.classList.toggle('done',!!done[k]);b.setAttribute('aria-pressed',!!done[k]);store('done',done)});
+$('reset').addEventListener('click',()=>{done={};store('done',done);document.querySelectorAll('.stop.done').forEach(li=>{li.classList.remove('done');li.querySelector('.ck').setAttribute('aria-pressed','false')})});
+
+/* shoot */
+const devs=R.kit.map(c=>c.id);
+const dcls=id=>id==='ALL'?'cA':'c'+Math.max(0,devs.indexOf(id));
+const dname=id=>id==='ALL'?'All gear':(R.kit.find(c=>c.id===id)||{label:id}).label;
+$('kitlist').innerHTML=R.kit.map(c=>`<div class="kitc"><span class="dev ${dcls(c.id)}">${esc(c.label)}</span><h3>${esc(c.role)}</h3><p>${esc(c.use)}</p><ul>${c.settings.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
+let sd=load('shots');const allKeys=[];
+$('sdays').innerHTML=R.shoot.map(d=>`<section class="wrap day" id="sd-${esc(d.n)}">
+<div class="dh"><span class="dn">${esc(d.n)}</span><div><small>Day ${esc(d.n)}</small><h2>Day ${esc(d.n)} shots</h2></div><span class="dcount" id="dc-${esc(d.n)}"></span></div>
+${d.scenes.map(c=>`<div class="scene"><div class="sh"><b>${esc(c.code.replace(/^D\d+-/,''))}</b><h3>${esc(c.place)}</h3><span class="when">${esc(c.time)}</span><a class="map" href="${M(c.q)}">Map ↗</a><span class="why">${esc(c.why)}</span></div>
+${c.shots.map((x,i)=>{const k=c.code+'-'+i;allKeys.push([d.n,k]);return `<div class="shot${sd[k]?' done':''}" data-k="${esc(k)}"><div><span class="dev ${dcls(x.cam)}">${esc(dname(x.cam))}</span><p>${esc(x.what)}</p>${x.how?`<small>${esc(x.how)}</small>`:''}</div><button class="ck" type="button" id="sk-${esc(k)}" aria-label="Mark shot done" aria-pressed="${!!sd[k]}">✓</button></div>`}).join('')}</div>`).join('')}
+</section>`).join('');
+const counts=()=>{let t=0,dn=0;const per={};allKeys.forEach(([n,k])=>{per[n]=per[n]||[0,0];per[n][1]++;t++;if(sd[k]){per[n][0]++;dn++}});
+Object.keys(per).forEach(n=>{const a=$('dc-'+n),b=$('ts-'+n);if(a)a.textContent=per[n][0]+' / '+per[n][1]+' shots';if(b)b.textContent=per[n][0]+' / '+per[n][1]+' →'});
+$('pnum').textContent=dn+' of '+t+' shots done';$('pbar').style.width=(t?dn/t*100:0)+'%'};
+counts();
+$('sdays').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const r=b.closest('.shot'),k=r.dataset.k;if(sd[k])delete sd[k];else sd[k]=1;r.classList.toggle('done',!!sd[k]);b.setAttribute('aria-pressed',!!sd[k]);store('shots',sd);counts()});
+$('reset2').addEventListener('click',()=>{sd={};store('shots',sd);document.querySelectorAll('.shot.done').forEach(r=>{r.classList.remove('done');r.querySelector('.ck').setAttribute('aria-pressed','false')});counts()});
+
+/* modes and nav */
+const nav=$('nav'),plan=$('plan'),shoot=$('shoot');
+let links=[];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));const a=links.find(a=>a.dataset.id===en.target.id);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-8,behavior:'smooth'})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('#days .day,#stays,#notes,#kit,#sdays .day').forEach(el=>io.observe(el));
+const setMode=(m,jump)=>{plan.hidden=m!=='plan';shoot.hidden=m!=='shoot';
+document.querySelectorAll('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
+nav.innerHTML=m==='plan'?R.days.map(d=>`<a href="#day-${esc(d.n)}" data-id="day-${esc(d.n)}">Day ${esc(d.n)}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>'
+:'<a href="#kit" data-id="kit">Cameras</a>'+R.shoot.map(d=>`<a href="#sd-${esc(d.n)}" data-id="sd-${esc(d.n)}">Day ${esc(d.n)}</a>`).join('');
+links=[...nav.querySelectorAll('a')];try{localStorage.setItem(K('mode'),m)}catch(e){}
+if(jump){const t=$(jump);if(t)t.scrollIntoView()}else window.scrollTo(0,0)};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('days').addEventListener('click',e=>{const b=e.target.closest('.toshoot');if(b)setMode('shoot','sd-'+b.dataset.day)});
+let m0='plan';try{m0=localStorage.getItem(K('mode'))||'plan'}catch(e){}
+const h=location.hash.slice(1);if(h==='kit'||h.startsWith('sd-'))m0='shoot';else if(h.startsWith('day-')||h==='stays'||h==='notes')m0='plan';
+setMode(m0,h||null);
+}
+</script>
+</body>
+</html>

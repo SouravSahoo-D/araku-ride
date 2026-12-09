@@ -1,0 +1,1039 @@
+{
+ "title": "Lambasingi Araku Ride",
+ "app": {
+  "name": "Araku Ride",
+  "slug": "araku",
+  "appId": "com.souravsahoo.arakuride",
+  "file": "Araku-Ride"
+ },
+ "search": "A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone, with a timed route line of stops, stays, notes and a shoot checklist grouped by place with the camera and settings for each shot. Looks like a travel poster and rider's roadbook.",
+ "colors": {
+  "g": "#1f4a36",
+  "gd": "#143426",
+  "mari": "#f2a234"
+ },
+ "hero": {
+  "scene": "hills",
+  "kicker": "4 days · 3 nights · from Vijayawada",
+  "title": "Into the clouds of Araku",
+  "sub": "Ghat roads, cold mornings and cloud-sea sunrises, then home."
+ },
+ "figs": [
+  [
+   "~1,000 km",
+   "full loop"
+  ],
+  [
+   "2 ghats",
+   "up and down"
+  ],
+  [
+   "3 resorts",
+   "Lambasingi, Araku, Tyda"
+  ],
+  [
+   "3–4°C",
+   "coldest mornings"
+  ]
+ ],
+ "route": "https://www.google.com/maps/dir/Vijayawada/Lambasingi/Paderu/Araku+Valley/Tyda/Vijayawada",
+ "days": [
+  {
+   "n": "1",
+   "route": "Vijayawada → Lambasingi",
+   "km": "~380 km",
+   "hrs": "8–9 hrs",
+   "stay": "Hamsa Hill Resort",
+   "stops": [
+    {
+     "time": "5:00 AM",
+     "name": "Leave Vijayawada on NH16",
+     "note": "Early start beats the truck traffic.",
+     "tags": [
+      "Highway"
+     ],
+     "q": "Vijayawada"
+    },
+    {
+     "time": "8:30 AM",
+     "name": "Rajahmundry, Godavari crossing",
+     "note": "Breakfast. Bridge and river B-roll in soft light.",
+     "tags": [
+      "Film",
+      "Roadside"
+     ],
+     "q": "Rajahmundry Godavari bridge"
+    },
+    {
+     "time": "12:00 PM",
+     "name": "Turn off NH16 for Narsipatnam",
+     "note": "Lunch in Narsipatnam before the climb.",
+     "tags": [
+      "Food"
+     ],
+     "q": "Narsipatnam"
+    },
+    {
+     "time": "2:30 PM",
+     "name": "Narsipatnam to Lambasingi ghat",
+     "note": "Best riding footage of the day: hairpins, chase cam, helmet POV.",
+     "tags": [
+      "Film",
+      "Ghat"
+     ],
+     "q": "Lambasingi ghat road"
+    },
+    {
+     "time": "4:30 PM",
+     "name": "Check in, Hamsa Hill Resort",
+     "note": "Get out of riding gear before the cold sets in.",
+     "tags": [
+      "Stay"
+     ],
+     "q": "Hamsa Hill Resort Lambasingi"
+    },
+    {
+     "time": "5:15 PM",
+     "name": "Golden hour at the strawberry fields",
+     "note": "Bike and fields shots, straight from the roadside.",
+     "tags": [
+      "Film",
+      "Roadside"
+     ],
+     "q": "Lambasingi strawberry farms"
+    },
+    {
+     "time": "7:30 PM",
+     "name": "Bonfire at the resort",
+     "note": "Star timelapse if the sky is clear.",
+     "tags": [
+      "Film",
+      "Rest"
+     ],
+     "q": "Hamsa Hill Resort Lambasingi"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "route": "Lambasingi → Paderu → Araku",
+   "km": "~110 km",
+   "hrs": "3.5–4 hrs",
+   "stay": "Mountain View Resorts",
+   "stops": [
+    {
+     "time": "5:45 AM",
+     "name": "Mist ride around Lambasingi",
+     "note": "POV through fog on near-empty roads.",
+     "tags": [
+      "Film",
+      "Roadside"
+     ],
+     "q": "Lambasingi"
+    },
+    {
+     "time": "6:30 AM",
+     "name": "Thajangi Reservoir at first light",
+     "note": "Mist over water, about 6 km out. Tripod timelapse.",
+     "tags": [
+      "Film",
+      "Short walk"
+     ],
+     "q": "Thajangi Reservoir"
+    },
+    {
+     "time": "9:30 AM",
+     "name": "Breakfast and checkout",
+     "note": "Back up your memory cards.",
+     "tags": [
+      "Stay"
+     ],
+     "q": "Hamsa Hill Resort Lambasingi"
+    },
+    {
+     "time": "10:30 AM",
+     "name": "Ride Lambasingi to Paderu",
+     "note": "Coffee and pepper estates along the road. Gimbal drive-bys.",
+     "tags": [
+      "Film",
+      "Ghat"
+     ],
+     "q": "Paderu"
+    },
+    {
+     "time": "1:00 PM",
+     "name": "Lunch in Paderu",
+     "note": "",
+     "tags": [
+      "Food"
+     ],
+     "q": "Paderu"
+    },
+    {
+     "time": "2:30 PM",
+     "name": "Chaparai Waterfalls",
+     "note": "On the Paderu–Araku road. Short walk down to the rocks.",
+     "tags": [
+      "Film",
+      "Short walk"
+     ],
+     "q": "Chaparai Waterfalls Araku"
+    },
+    {
+     "time": "4:00 PM",
+     "name": "Check in, Araku resort",
+     "note": "Valley-view balcony room.",
+     "tags": [
+      "Stay"
+     ],
+     "q": "Mountain View Resorts Araku Valley"
+    },
+    {
+     "time": "5:15 PM",
+     "name": "Sunset from your balcony",
+     "note": "Easy evening. Araku coffee and bamboo chicken.",
+     "tags": [
+      "Film",
+      "Rest"
+     ],
+     "q": "Araku Valley"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "route": "Araku → Galikonda → Ananthagiri → Tyda",
+   "km": "~70 km",
+   "hrs": "2.5 hrs + stops",
+   "stay": "Jungle Bells, Tyda",
+   "stops": [
+    {
+     "time": "5:30 AM",
+     "name": "Madagada sunrise point",
+     "note": "Hero shot of the trip: the cloud sea. First viewpoint only.",
+     "tags": [
+      "Film",
+      "Short walk"
+     ],
+     "q": "Madagada Viewpoint Araku"
+    },
+    {
+     "time": "8:30 AM",
+     "name": "Breakfast and checkout",
+     "note": "",
+     "tags": [
+      "Stay"
+     ],
+     "q": "Mountain View Resorts Araku Valley"
+    },
+    {
+     "time": "10:00 AM",
+     "name": "Araku Coffee Museum",
+     "note": "Indoors, little walking. Coffee pour close-ups.",
+     "tags": [
+      "Film"
+     ],
+     "q": "Araku Coffee Museum"
+    },
+    {
+     "time": "11:30 AM",
+     "name": "Galikonda viewpoint",
+     "note": "Roadside panorama. Wide shots from the ground.",
+     "tags": [
+      "Film",
+      "Roadside"
+     ],
+     "q": "Galikonda Viewpoint"
+    },
+    {
+     "time": "12:30 PM",
+     "name": "Ananthagiri coffee estates",
+     "note": "Roadside B-roll, then lunch at Ananthagiri.",
+     "tags": [
+      "Film",
+      "Food"
+     ],
+     "q": "Ananthagiri coffee plantations"
+    },
+    {
+     "time": "2:30 PM",
+     "name": "Borra Caves",
+     "note": "Lots of steps. Skip it if you want an easy day.",
+     "tags": [
+      "Optional",
+      "Steps"
+     ],
+     "q": "Borra Caves"
+    },
+    {
+     "time": "4:00 PM",
+     "name": "Check in, Jungle Bells, Tyda",
+     "note": "Takes about 35 km off tomorrow.",
+     "tags": [
+      "Stay"
+     ],
+     "q": "Jungle Bells Tyda"
+    },
+    {
+     "time": "5:00 PM",
+     "name": "Damuku viewpoint sunset",
+     "note": "Roadside. Valley and railway line in view.",
+     "tags": [
+      "Film",
+      "Roadside"
+     ],
+     "q": "Damuku Viewpoint"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "route": "Tyda → Ananthagiri ghat → Vijayawada",
+   "km": "~430 km",
+   "hrs": "9–10 hrs",
+   "stay": "Home",
+   "stops": [
+    {
+     "time": "6:30 AM",
+     "name": "Early breakfast at Tyda",
+     "note": "",
+     "tags": [
+      "Stay"
+     ],
+     "q": "Jungle Bells Tyda"
+    },
+    {
+     "time": "7:15 AM",
+     "name": "Descend the Ananthagiri ghat",
+     "note": "Downhill hairpins in morning light. Last ghat footage.",
+     "tags": [
+      "Film",
+      "Ghat"
+     ],
+     "q": "Ananthagiri ghat road"
+    },
+    {
+     "time": "9:30 AM",
+     "name": "Rejoin NH16 near Anakapalli",
+     "note": "The highway stretch begins.",
+     "tags": [
+      "Highway"
+     ],
+     "q": "Anakapalli"
+    },
+    {
+     "time": "1:30 PM",
+     "name": "Lunch in Rajahmundry",
+     "note": "",
+     "tags": [
+      "Food"
+     ],
+     "q": "Rajahmundry"
+    },
+    {
+     "time": "6:30 PM",
+     "name": "Home in Vijayawada",
+     "note": "Aim to finish before full dark.",
+     "tags": [
+      "Home"
+     ],
+     "q": "Vijayawada"
+    }
+   ]
+  }
+ ],
+ "stays": [
+  {
+   "night": "Night 1 · Lambasingi",
+   "name": "Hamsa Hill Resort",
+   "note": "Pool, open grounds, bonfire. From about ₹2,500 a night.",
+   "q": "Hamsa Hill Resort Lambasingi"
+  },
+  {
+   "night": "Night 2 · Araku",
+   "name": "Mountain View Resorts",
+   "note": "Rooms and cottages with private balconies facing the valley. Ask for a valley-facing one.",
+   "q": "Mountain View Resorts Araku Valley"
+  },
+  {
+   "night": "Night 3 · Tyda",
+   "name": "Jungle Bells (Haritha)",
+   "note": "Government-run eco resort with pool and restaurant. Shortens the ride home.",
+   "q": "Jungle Bells Tyda"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Cold kit",
+   "items": [
+    "Thermal base layers and winter gloves",
+    "Pinlock or anti-fog visor",
+    "Neck warmer for 5:30 AM starts"
+   ]
+  },
+  {
+   "h": "Camera kit",
+   "items": [
+    "Charge Canon, Insta360 and S24 every night",
+    "Tripod and mini tripod",
+    "Spare Canon battery in an inside pocket",
+    "Microfibre cloth for lens fog"
+   ]
+  },
+  {
+   "h": "Walking kept short",
+   "p": "Madagada: stop at the first viewpoint, a short walk from parking. Vanjangi is left out: no private vehicles up the hill, then about an hour on foot."
+  },
+  {
+   "h": "Book early",
+   "p": "Christmas and New Year are the busiest weeks here. Book all three stays early and read recent reviews first."
+  }
+ ],
+ "kit": [
+  {
+   "id": "360",
+   "label": "Insta360",
+   "role": "Rides with you",
+   "use": "Helmet POV, or third-person on the long selfie stick clamped to the bike.",
+   "settings": [
+    "360 video, top resolution, 30fps; reframe later in the Insta360 app",
+    "Wind muff on, wind reduction on",
+    "Mount the stick before riding; never hold it while riding"
+   ]
+  },
+  {
+   "id": "CAN",
+   "label": "Canon 1300D",
+   "role": "Lives on the tripod",
+   "use": "Ride-pasts, wides, sunsets and every thumbnail photo.",
+   "settings": [
+    "1080p 25fps, manual mode, shutter 1/50 s",
+    "ISO 100 to 400 by day, f/8 to f/11 in bright sun",
+    "Manual focus on the spot you will ride past",
+    "Clips stop at about 30 min or 4 GB; spare battery in a warm pocket"
+   ]
+  },
+  {
+   "id": "S24",
+   "label": "Galaxy S24",
+   "role": "In your hand",
+   "use": "Close-ups, slow motion, time-lapses and vertical clips for reels.",
+   "settings": [
+    "4K 30fps; Slow motion mode for pours and water",
+    "Hyperlapse mode on the mini tripod for time-lapses",
+    "Press and hold on the sky to lock exposure and focus",
+    "One tripod? The S24 time-lapse gets it; rest the Canon on the seat"
+   ]
+  }
+ ],
+ "shoot": [
+  {
+   "n": "1",
+   "scenes": [
+    {
+     "code": "D1-S1",
+     "time": "4:45 AM",
+     "place": "Home, Vijayawada",
+     "q": "Vijayawada",
+     "why": "Gear-up in the dark",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Close-ups: gloves on, helmet buckle, key turn, headlight on",
+       "how": "4K 30fps, hold each 5 s"
+      },
+      {
+       "cam": "CAN",
+       "what": "Wide of you gearing up beside the bike",
+       "how": "Tripod, 18mm, ISO up to 1600 in the dark"
+      },
+      {
+       "cam": "360",
+       "what": "Engine start in POV, then leave it rolling as you ride out",
+       "how": "Helmet mount; start recording before the engine"
+      }
+     ]
+    },
+    {
+     "code": "D1-S2",
+     "time": "5:00 to 7:30 AM",
+     "place": "NH16, first safe pull-off after sunrise",
+     "q": "NH16 Vijayawada Eluru",
+     "why": "Empty highway at dawn",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Sunrise over the fields in POV",
+       "how": "Helmet; record in 5 minute chunks"
+      },
+      {
+       "cam": "CAN",
+       "what": "Ride-past with the sun behind you",
+       "how": "Tripod at a safe lay-by, ride away, turn, ride past twice"
+      },
+      {
+       "cam": "S24",
+       "what": "Vertical clip of the bike against the dawn sky",
+       "how": "For the reels"
+      }
+     ]
+    },
+    {
+     "code": "D1-S3",
+     "time": "8:30 AM",
+     "place": "Rajahmundry",
+     "q": "Rajahmundry Godavari bridge",
+     "why": "Breakfast and the Godavari",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Chai pour and breakfast close-ups",
+       "how": "Slow motion mode for the pour"
+      },
+      {
+       "cam": "360",
+       "what": "Godavari bridge crossing, third-person",
+       "how": "Selfie stick clamped to the bike; set up before the bridge, no stopping on it"
+      },
+      {
+       "cam": "CAN",
+       "what": "River wide from a safe spot, plus a photo",
+       "how": "Tripod, 18mm"
+      }
+     ]
+    },
+    {
+     "code": "D1-S4",
+     "time": "2:30 PM",
+     "place": "Narsipatnam to Lambasingi ghat",
+     "q": "Lambasingi ghat road",
+     "why": "The ghat climb",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Third-person through the hairpins: the key riding shot",
+       "how": "Selfie stick on the bike; record the whole climb"
+      },
+      {
+       "cam": "CAN",
+       "what": "Tripod at one hairpin: ride up, come back, ride up again",
+       "how": "55mm, from the outside of the bend, off the road"
+      },
+      {
+       "cam": "S24",
+       "what": "Hands and gear shifts, quick handheld cutaways at a stop",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D1-S5",
+     "time": "~4:00 PM",
+     "place": "Top of the ghat",
+     "q": "Lambasingi",
+     "why": "The cold arrives",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Weather app or temperature close-up; zipping the jacket",
+       "how": "4K 30fps"
+      },
+      {
+       "cam": "CAN",
+       "what": "First view over the hills, video wide plus a thumbnail photo",
+       "how": "Tripod, 18mm, f/8"
+      },
+      {
+       "cam": "ALL",
+       "what": "30 seconds of ambient sound on the S24 voice recorder",
+       "how": "Name it D1-S5"
+      }
+     ]
+    },
+    {
+     "code": "D1-S6",
+     "time": "4:30 PM",
+     "place": "Hamsa Hill Resort",
+     "q": "Hamsa Hill Resort Lambasingi",
+     "why": "Arrival",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Ride in through the gate, helmet off",
+       "how": "Helmet mount"
+      },
+      {
+       "cam": "S24",
+       "what": "Room or balcony reveal: walk in and open the curtain; pool wide",
+       "how": "4K 30fps, slow steady walk"
+      }
+     ]
+    },
+    {
+     "code": "D1-S7",
+     "time": "5:15 PM",
+     "place": "Strawberry fields, Lambasingi",
+     "q": "Lambasingi strawberry farms",
+     "why": "Golden hour",
+     "shots": [
+      {
+       "cam": "CAN",
+       "what": "Silhouette of you and the bike against the low sun, video and photos",
+       "how": "Tripod, 55mm, expose for the sky"
+      },
+      {
+       "cam": "S24",
+       "what": "Strawberry close-ups; picking one in slow motion",
+       "how": "Slow motion mode"
+      },
+      {
+       "cam": "S24",
+       "what": "Vertical walk back to the bike",
+       "how": "For the reels"
+      }
+     ]
+    },
+    {
+     "code": "D1-S8",
+     "time": "7:30 PM",
+     "place": "Resort bonfire",
+     "q": "Hamsa Hill Resort Lambasingi",
+     "why": "Bonfire and stars",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Flames and hands warming in slow motion",
+       "how": "Slow motion mode"
+      },
+      {
+       "cam": "CAN",
+       "what": "Star photos if the sky is clear",
+       "how": "18mm, f/3.5, 15 s, ISO 3200, 2 s self-timer"
+      },
+      {
+       "cam": "S24",
+       "what": "Night sky time-lapse",
+       "how": "Hyperlapse on the tripod, 20 minutes"
+      }
+     ]
+    },
+    {
+     "code": "D1-EV",
+     "time": "Night",
+     "place": "Room",
+     "q": "Hamsa Hill Resort Lambasingi",
+     "why": "Before bed",
+     "shots": [
+      {
+       "cam": "ALL",
+       "what": "Charge Canon battery, Insta360 and S24; back up all three cards",
+       "how": "Then wipe the lenses and lay out gloves and thermals for the morning"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "scenes": [
+    {
+     "code": "D2-S1",
+     "time": "5:45 AM",
+     "place": "Roads around Lambasingi",
+     "q": "Lambasingi",
+     "why": "Fog ride",
+     "shots": [
+      {
+       "cam": "CAN",
+       "what": "Your headlight coming out of the fog towards the camera: the key shot",
+       "how": "Tripod off the roadside, manual focus on the road, 1080p 25fps"
+      },
+      {
+       "cam": "360",
+       "what": "Fog POV on the empty road",
+       "how": "Helmet mount"
+      },
+      {
+       "cam": "S24",
+       "what": "Your breath in the cold air, close-up",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D2-S2",
+     "time": "6:30 AM",
+     "place": "Thajangi Reservoir",
+     "q": "Thajangi Reservoir",
+     "why": "Mist on the water",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Mist lifting off the water",
+       "how": "Hyperlapse on the tripod, 15 minutes, exposure locked"
+      },
+      {
+       "cam": "CAN",
+       "what": "Wide of you sitting by the water with chai, video and photos",
+       "how": "Canon on the bike seat or a rock, 18mm"
+      },
+      {
+       "cam": "ALL",
+       "what": "30 seconds of ambient sound",
+       "how": "Name it D2-S2"
+      }
+     ]
+    },
+    {
+     "code": "D2-S3",
+     "time": "9:30 AM",
+     "place": "Resort",
+     "q": "Hamsa Hill Resort Lambasingi",
+     "why": "Packing up",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Strapping luggage, boots on, map on the phone: quick cuts",
+       "how": "4K 30fps, 3 s each"
+      }
+     ]
+    },
+    {
+     "code": "D2-S4",
+     "time": "10:30 AM",
+     "place": "Lambasingi to Paderu estates",
+     "q": "Paderu",
+     "why": "Coffee and pepper country",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Third-person between estate rows",
+       "how": "Selfie stick on the bike"
+      },
+      {
+       "cam": "CAN",
+       "what": "Ride-past between estate rows",
+       "how": "Tripod, 55mm"
+      },
+      {
+       "cam": "S24",
+       "what": "Coffee cherries and pepper vines close-up",
+       "how": "4K 30fps; ask before filming people"
+      }
+     ]
+    },
+    {
+     "code": "D2-S5",
+     "time": "2:30 PM",
+     "place": "Chaparai Waterfalls",
+     "q": "Chaparai Waterfalls Araku",
+     "why": "Water over rocks",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Water over the rocks in slow motion",
+       "how": "Slow motion mode"
+      },
+      {
+       "cam": "CAN",
+       "what": "Wide with the bike parked near the falls",
+       "how": "Tripod, 18mm, f/11"
+      }
+     ]
+    },
+    {
+     "code": "D2-S6",
+     "time": "4:00 PM",
+     "place": "Mountain View Resorts, Araku",
+     "q": "Mountain View Resorts Araku Valley",
+     "why": "Arrival",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Ride in, helmet off",
+       "how": "Helmet mount"
+      },
+      {
+       "cam": "S24",
+       "what": "Balcony reveal over the valley",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D2-S7",
+     "time": "5:15 PM",
+     "place": "Your balcony",
+     "q": "Mountain View Resorts Araku Valley",
+     "why": "Balcony sunset",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Sunset time-lapse with an Araku coffee cup in front",
+       "how": "Hyperlapse on the tripod, lock on the sky"
+      },
+      {
+       "cam": "CAN",
+       "what": "Sunset photos and a slow video pan",
+       "how": "Tripod, 55mm"
+      },
+      {
+       "cam": "S24",
+       "what": "Bamboo chicken dinner close-ups",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D2-EV",
+     "time": "Night",
+     "place": "Room",
+     "q": "Mountain View Resorts Araku Valley",
+     "why": "Before bed",
+     "shots": [
+      {
+       "cam": "ALL",
+       "what": "Charge Canon battery, Insta360 and S24; back up all three cards",
+       "how": "Then wipe the lenses and lay out gloves and thermals for the morning"
+      },
+      {
+       "cam": "ALL",
+       "what": "Set the alarm for 4:45 AM; check Madagada sunrise time",
+       "how": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "scenes": [
+    {
+     "code": "D3-S1",
+     "time": "5:15 to 6:45 AM",
+     "place": "Madagada sunrise point",
+     "q": "Madagada Viewpoint Araku",
+     "why": "The hero shot: cloud sea sunrise",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "POV riding up the narrow road at blue hour",
+       "how": "Helmet mount"
+      },
+      {
+       "cam": "S24",
+       "what": "Sunrise time-lapse from 20 minutes before sunrise",
+       "how": "Hyperlapse on the tripod, exposure locked on the sky"
+      },
+      {
+       "cam": "CAN",
+       "what": "Your silhouette at the edge with the bike, video and photos",
+       "how": "On a rock or the bike seat, 55mm, expose for the sky"
+      },
+      {
+       "cam": "CAN",
+       "what": "Slow pan across the cloud sea",
+       "how": "1080p 25fps, smooth and slow"
+      },
+      {
+       "cam": "360",
+       "what": "Held up high over the clouds for a drone-like shot",
+       "how": "Standing still at the viewpoint only"
+      },
+      {
+       "cam": "ALL",
+       "what": "30 seconds of ambient sound",
+       "how": "Name it D3-S1"
+      }
+     ]
+    },
+    {
+     "code": "D3-S2",
+     "time": "10:00 AM",
+     "place": "Araku Coffee Museum",
+     "q": "Araku Coffee Museum",
+     "why": "Coffee where it grows",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Coffee pour in slow motion",
+       "how": "Slow motion mode"
+      },
+      {
+       "cam": "S24",
+       "what": "Beans close-up and your first sip",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D3-S3",
+     "time": "11:30 AM",
+     "place": "Galikonda viewpoint",
+     "q": "Galikonda Viewpoint",
+     "why": "Hills forever",
+     "shots": [
+      {
+       "cam": "CAN",
+       "what": "You and the bike small against the hills, plus a thumbnail photo",
+       "how": "Tripod, 18mm, f/8"
+      },
+      {
+       "cam": "360",
+       "what": "Third-person ride-past with the valley behind",
+       "how": "Selfie stick on the bike"
+      }
+     ]
+    },
+    {
+     "code": "D3-S4",
+     "time": "12:30 PM",
+     "place": "Ananthagiri coffee estates",
+     "q": "Ananthagiri coffee plantations",
+     "why": "Estates and lunch",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Estate drive-by in POV",
+       "how": "Helmet mount"
+      },
+      {
+       "cam": "S24",
+       "what": "Lunch close-ups",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D3-S5",
+     "time": "2:30 PM",
+     "place": "Borra Caves (optional)",
+     "q": "Borra Caves",
+     "why": "Skip if tired",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Entrance wide and the lit rock formations",
+       "how": "Handheld, Night video if dark"
+      }
+     ]
+    },
+    {
+     "code": "D3-S6",
+     "time": "5:00 PM",
+     "place": "Damuku viewpoint",
+     "q": "Damuku Viewpoint",
+     "why": "Last sunset in the hills",
+     "shots": [
+      {
+       "cam": "CAN",
+       "what": "Sunset over the valley and railway line, with a train if you get lucky",
+       "how": "Tripod, 55mm"
+      },
+      {
+       "cam": "S24",
+       "what": "Sunset time-lapse",
+       "how": "Hyperlapse on the mini tripod"
+      },
+      {
+       "cam": "CAN",
+       "what": "You and the bike in silhouette, photos",
+       "how": "Expose for the sky"
+      }
+     ]
+    },
+    {
+     "code": "D3-EV",
+     "time": "Night",
+     "place": "Jungle Bells, Tyda",
+     "q": "Jungle Bells Tyda",
+     "why": "Before bed",
+     "shots": [
+      {
+       "cam": "ALL",
+       "what": "Charge Canon battery, Insta360 and S24; back up all three cards",
+       "how": "Then wipe the lenses and lay out gloves and thermals for the morning"
+      },
+      {
+       "cam": "ALL",
+       "what": "Long day tomorrow: pack the bike tonight",
+       "how": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "scenes": [
+    {
+     "code": "D4-S1",
+     "time": "7:15 AM",
+     "place": "Ananthagiri ghat descent",
+     "q": "Ananthagiri ghat road",
+     "why": "Coming down",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Third-person down the hairpins",
+       "how": "Selfie stick on the bike"
+      },
+      {
+       "cam": "CAN",
+       "what": "Last tripod ride-past with the hills behind",
+       "how": "55mm, safe spot off the road"
+      }
+     ]
+    },
+    {
+     "code": "D4-S2",
+     "time": "~9:00 AM",
+     "place": "Bottom of the ghat",
+     "q": "Anakapalli",
+     "why": "Back in the heat",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Unzipping the jacket, a fuel stop, the plains opening up",
+       "how": "4K 30fps"
+      }
+     ]
+    },
+    {
+     "code": "D4-S3",
+     "time": "Late afternoon",
+     "place": "NH16, Godavari crossing",
+     "q": "Rajahmundry Godavari bridge",
+     "why": "Highway home",
+     "shots": [
+      {
+       "cam": "360",
+       "what": "Long highway POV in golden light, and the Godavari crossing",
+       "how": "Helmet mount"
+      }
+     ]
+    },
+    {
+     "code": "D4-S4",
+     "time": "6:30 PM",
+     "place": "Home, Vijayawada",
+     "q": "Vijayawada",
+     "why": "The last shot",
+     "shots": [
+      {
+       "cam": "S24",
+       "what": "Engine off, odometer close-up, dusty boots, helmet down",
+       "how": "4K 30fps, hold each 5 s"
+      },
+      {
+       "cam": "CAN",
+       "what": "Bike parked at home, wide video and a closing photo",
+       "how": "Tripod, 18mm"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "footer": "Distances and times are approximate. Check Maps and the weather on the morning of each day."
+}
