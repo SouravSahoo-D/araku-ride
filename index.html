@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lambasingi Araku Ride</title>
-<meta name="claude:search" content="A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone. Each day shows the route, distance, stay, a timed list of stops with map links and tick boxes, and a shot list for filming. Looks like a rider's roadbook with layered misty hills at the top.">
+<meta name="claude:search" content="A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone. Each day shows the route, distance, stay, a timed route line of stops with map links and tick boxes, and a shot list for filming. Looks like a travel poster and rider's roadbook, with misty green ghat hills and a marigold sunrise at the top.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday travel, calm and practical, readable at a fuel stop
-   IDEA a rider's roadbook: one card per day, hanging times, tick as you go
-   PICTURE layered Eastern Ghats hills in fog with a winding ghat road and sunrise
-   COLOUR light beige ground, maroon ink accents, tan, navy hills, apricot sun
-   TYPE Roboto Bold headings, Thin subheads, Regular body, Light small text
-   LAYOUT title and figures, hill band, sticky day chips, day cards stacked; one column on phone */
-:root{color-scheme:light dark;--bg:light-dark(#F7F4F1,#120f0e);--card:light-dark(#fff,#1c1816);--ink:light-dark(#1d1512,#f3ece4);--soft:light-dark(#6b5a4c,#bba893);--line:light-dark(#e6dccf,#332a24);--acc:light-dark(#4A100D,#D5AC7C);--tan:#AD8051;--navy:#102437;--sun:#F4B472;--chip:light-dark(#F5EFDC,#2a221c)}
+/* VOICE everyday travel, warm and outdoorsy, readable at a chai stop
+   IDEA a hill-station travel poster that opens into a rider's roadbook
+   PICTURE layered Eastern Ghats ridges in fog, coffee shrubs, pines, a ghat road and marigold sun
+   COLOUR deep ghat green, mist white, marigold sunrise accent; night is the same valley before dawn
+   TYPE Big Shoulders Display for headings and times, DM Sans for text
+   LAYOUT full-bleed poster band, figure strip, sticky day chips, day route lines stacked; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1712);--card:light-dark(#f2f6f1,#15231c);--ink:light-dark(#13241b,#eaf2ec);--soft:light-dark(#4f6559,#a3b8ab);--line:light-dark(#d4e0d6,#2a3e33);--g:#1f4a36;--gd:#143426;--mari:#f2a234;--acc:light-dark(#b8650a,#f2a234)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;letter-spacing:.005em}
 a{color:var(--acc)}
 .wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,4vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,119 +29,134 @@ a{color:var(--acc)}
 <body>
 
 <style>
-.top{padding-top:28px}
-.top h1{font-size:clamp(34px,7vw,50px)}
-.top .sub{font-weight:100;font-size:clamp(20px,3.6vw,26px);color:var(--soft);margin:6px 0 18px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
-.figs div{background:var(--chip);border-radius:10px;padding:10px 12px}
-.figs b{display:block;font-size:clamp(20px,4.6vw,28px);font-weight:900;color:var(--acc);white-space:nowrap}
-.figs span{font-weight:300;font-size:13px;color:var(--soft)}
-.allroute{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
-@media(max-width:480px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.poster{position:relative;background:var(--gd);color:#fff;overflow:hidden;min-height:clamp(600px,52vw,620px);display:grid;align-content:start}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.ptxt{position:relative;padding-top:clamp(28px,5vw,48px)}
+.ptxt small{display:block;font-weight:500;font-size:15px;color:#ffe3b8;margin-bottom:6px}
+.ptxt h1{font-size:clamp(52px,8vw,84px);color:#fff;max-width:11ch;line-height:.92;text-shadow:0 2px 12px rgba(10,40,30,.35)}
+.ptxt p{text-shadow:0 1px 8px rgba(10,40,30,.4);margin:12px 0 0;max-width:30ch;font-size:17px;color:#f4f1e6}
+.bike{animation:ride 16s linear infinite}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
 </style>
-<header class="top wrap">
-  <h1>Lambasingi to Araku, on two wheels</h1>
-  <p class="sub">Vijayawada loop through the Eastern Ghats. Cool air, cloud sunrises, resort nights.</p>
-  <div class="figs">
-    <div><b>4 days</b><span>3 nights</span></div>
-    <div><b>~1,000 km</b><span>full loop</span></div>
-    <div><b>3 resorts</b><span>Lambasingi, Araku, Tyda</span></div>
-    <div><b>3–4°C</b><span>coldest mornings</span></div>
-  </div>
-  <a class="allroute" href="https://www.google.com/maps/dir/Vijayawada/Lambasingi/Paderu/Araku+Valley/Tyda/Vijayawada">Open full route in Maps ↗</a>
+<header class="poster">
+<svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6a63"/><stop offset=".55" stop-color="#e9a65a"/><stop offset="1" stop-color="#f7d79a"/></linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+    <g id="shrub"><ellipse cx="0" cy="0" rx="13" ry="8" fill="#2f6b4a"/><ellipse cx="-3" cy="-3" rx="7" ry="4" fill="#3f8a5e"/></g>
+    <g id="pine"><path d="M0-46 L13-8 H5 L16 14 H-16 L-5-8 H-13Z" fill="#0e2a1e"/><rect x="-2" y="14" width="4" height="8" fill="#0e2a1e"/></g>
+  </defs>
+  <rect width="1200" height="620" fill="url(#sky)"/>
+  <circle cx="740" cy="330" r="140" fill="url(#glow)"/>
+  <circle cx="740" cy="335" r="58" fill="#f2a234"/>
+  <path d="M0 360 C150 300 260 330 380 295 S620 320 740 285 S980 320 1080 290 S1170 300 1200 292 V620 H0Z" fill="#7aa38a" opacity=".75"/>
+  <rect y="318" width="1200" height="60" fill="url(#fog)"/>
+  <path d="M0 405 C120 370 240 392 360 360 S600 395 720 365 S940 392 1060 358 S1170 372 1200 366 V620 H0Z" fill="#4c7d62"/>
+  <rect y="372" width="1200" height="56" fill="url(#fog)" opacity=".8"/>
+  <path d="M0 455 C160 420 300 448 460 414 S720 452 880 425 S1100 446 1200 420 V620 H0Z" fill="#2a5a41"/>
+  <g id="shrubs"></g>
+  <path d="M0 520 C180 492 340 515 520 488 S820 520 1000 492 S1140 505 1200 498 V620 H0Z" fill="#143426"/>
+  <g id="pines"></g>
+  <path id="road" d="M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512" fill="none" stroke="#d7b98a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="12 14" opacity=".8"/>
+  <g class="bike" style="offset-path:path('M-30 600 C120 590 220 560 330 566 S470 540 560 548 S700 522 800 530 S950 512 1060 520 S1170 508 1240 512');offset-rotate:auto">
+    <g transform="translate(-16,-18)"><circle cx="5" cy="12" r="5" fill="#111"/><circle cx="28" cy="12" r="5" fill="#111"/><path d="M5 12 L14 5 L23 5 L28 12" stroke="#f2a234" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M14 5 L17 -3" stroke="#111" stroke-width="3"/><circle cx="18" cy="-6" r="3.6" fill="#f2a234"/></g>
+  </g>
+</svg>
+<div class="wrap ptxt">
+  <small>4 days · 3 nights · from Vijayawada</small>
+  <h1>Into the clouds of Araku</h1>
+  <p>Ghat roads, cold mornings and cloud-sea sunrises, then home.</p>
+</div>
 </header>
 
 <style>
-.hills{margin-top:22px;height:clamp(150px,26vw,240px);position:relative;overflow:hidden}
-.hills svg{position:absolute;inset:0;width:100%;height:100%}
-.bike{animation:ride 14s linear infinite}
-@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.strip{background:var(--g);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px 24px;align-items:center;padding-block:14px}
+.strip b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1;color:var(--mari);white-space:nowrap}
+.strip span{font-size:13px;color:#d8e7dd}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--mari);color:#1b1206;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+@media(max-width:640px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.go{grid-column:1/-1;justify-content:center}}
 </style>
-<div class="hills" aria-hidden="true">
-<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5EFDC"/><stop offset="1" stop-color="#F4B472"/></linearGradient>
-    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  </defs>
-  <rect width="1200" height="260" fill="url(#sky)"/>
-  <circle cx="830" cy="150" r="46" fill="#F4B472"/><circle cx="830" cy="150" r="34" fill="#fff4dd" opacity=".7"/>
-  <path d="M0 150 C120 110 220 130 320 105 S520 120 620 95 S840 125 960 100 S1120 115 1200 98 V260 H0Z" fill="#C19B6F" opacity=".55"/>
-  <rect y="118" width="1200" height="50" fill="url(#fog)"/>
-  <path d="M0 185 C140 150 260 170 380 140 S600 175 720 150 S930 170 1040 140 S1160 160 1200 150 V260 H0Z" fill="#936C44" opacity=".8"/>
-  <rect y="160" width="1200" height="44" fill="url(#fog)"/>
-  <path d="M0 220 C160 190 300 215 460 185 S700 220 860 195 S1080 215 1200 190 V260 H0Z" fill="#102437"/>
-  <path id="road" d="M-20 250 C140 245 200 228 300 232 S430 214 520 222 S660 205 760 212 S900 198 1000 206 S1140 196 1230 200" fill="none" stroke="#AD8051" stroke-width="5" stroke-linecap="round"/>
-  <path d="M-20 250 C140 245 200 228 300 232 S430 214 520 222 S660 205 760 212 S900 198 1000 206 S1140 196 1230 200" fill="none" stroke="#F5EFDC" stroke-width="1.2" stroke-dasharray="10 12"/>
-  <g class="bike" style="offset-path:path('M-20 250 C140 245 200 228 300 232 S430 214 520 222 S660 205 760 212 S900 198 1000 206 S1140 196 1230 200');offset-rotate:auto">
-    <g transform="translate(-14,-14)"><circle cx="4" cy="10" r="4" fill="#F5EFDC"/><circle cx="24" cy="10" r="4" fill="#F5EFDC"/><path d="M4 10 L12 4 L20 4 L24 10" stroke="#4A100D" stroke-width="3" fill="none"/><circle cx="14" cy="0" r="3" fill="#4A100D"/></g>
-  </g>
-</svg>
-</div>
+<div class="strip"><div class="wrap">
+  <div><b>~1,000 km</b><span>full loop</span></div>
+  <div><b>2 ghats</b><span>up and down</span></div>
+  <div><b>3 resorts</b><span>Lambasingi, Araku, Tyda</span></div>
+  <div><b>3–4°C</b><span>coldest mornings</span></div>
+  <a class="go" href="https://www.google.com/maps/dir/Vijayawada/Lambasingi/Paderu/Araku+Valley/Tyda/Vijayawada">Full route in Maps ↗</a>
+</div></div>
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
-.nav a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:14px;font-weight:400;white-space:nowrap}
-.nav a.on{background:var(--acc);color:var(--bg);font-weight:700}
+.nav a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav a.on{background:var(--g);color:#fff}
 </style>
 <nav class="nav"><div class="wrap" id="nav"></div></nav>
 
 <style>
-.day{padding-block:28px 8px}
-.dh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.dh h2{font-size:clamp(26px,5vw,34px)}
-.dh .n{font-weight:100;font-size:22px;color:var(--tan)}
-.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
-.meta div{background:var(--card);padding:10px 12px}
-.meta span{display:block;font-weight:300;font-size:13px;color:var(--soft)}
-.meta b{font-size:15px}
-@media(max-width:480px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta div:last-child{grid-column:1/-1}}
+.day{padding-block:30px 8px}
+.dh{display:flex;align-items:flex-end;gap:14px}
+.dn{flex:none;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:64px;line-height:.8;color:var(--acc)}
+.dh h2{font-size:clamp(26px,5.4vw,36px)}
+.dh small{display:block;font-size:14px;color:var(--soft);font-weight:500;margin-bottom:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.meta span{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.meta b{font-weight:700}
 .stops{list-style:none;margin:0;padding:0}
-.stop{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:0 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
-.stop .t{font-weight:700;font-size:15px;color:var(--acc);white-space:nowrap;padding-top:2px}
-.stop h3{font-size:17px;letter-spacing:0;line-height:1.3}
-.stop p{margin:3px 0 6px;color:var(--soft);font-size:15px}
+.stop{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:0 12px;align-items:start}
+.stop .t{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:21px;line-height:1;padding-top:16px;text-align:right;white-space:nowrap}
+.stop .t i{display:block;font-style:normal;font-size:13px;font-family:"DM Sans",sans-serif;font-weight:500;color:var(--soft)}
+.body{position:relative;border-left:2px dashed var(--line);padding:14px 0 16px 18px}
+.body::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.stop.film .body::before{border-color:var(--mari)}
+.stop:first-child .body{border-image:linear-gradient(transparent 22px,var(--line) 22px) 1}
+.stop:last-child .body{border-image:linear-gradient(var(--line) 22px,transparent 22px) 1}
+.body h3{font-size:17px;font-weight:700;line-height:1.3}
+.body p{margin:3px 0 7px;color:var(--soft);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tag{font-size:13px;font-weight:300;padding:2px 9px;border-radius:999px;background:var(--chip);white-space:nowrap}
-.tag.film{background:var(--acc);color:var(--bg);font-weight:400}
-.tag.opt{border:1px dashed var(--tan);background:none}
-.map{font-size:13px;text-decoration:none;font-weight:700;white-space:nowrap;padding:4px 0}
-.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:transparent;font-size:20px;font-weight:700}
-.ck:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
-.stop.done .ck{background:var(--tan);border-color:var(--tan);color:#fff}
-.stop.done h3{text-decoration:line-through;text-decoration-color:var(--tan)}
-.shots{background:var(--chip);border-radius:12px;padding:14px 16px;margin:16px 0 4px}
-.shots h3{font-size:15px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:6px;background:var(--card);white-space:nowrap}
+.tag.film{background:var(--mari);color:#1b1206;font-weight:700}
+.tag.opt{border:1px dashed var(--soft);background:none}
+.map{font-size:13px;text-decoration:none;font-weight:700;white-space:nowrap;padding:4px 2px}
+.ck{margin-top:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:transparent;font-size:20px;font-weight:700}
+.ck:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.stop.done .ck{background:var(--g);border-color:var(--g);color:#fff}
+.stop.done h3{text-decoration:line-through;text-decoration-color:var(--soft)}
+.shots{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0 4px}
+.shots h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:22px;color:var(--acc);grid-row:span 2}
 .shots ul{margin:0;padding-left:18px}
-.shots li{margin:3px 0;font-size:15px}
-@media(max-width:420px){.stop{grid-template-columns:58px minmax(0,1fr) 44px;gap:0 10px}}
+.shots li{font-size:15px;margin:2px 0}
+@media(max-width:480px){.stop{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 8px}.dn{font-size:52px}.shots{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main class="wrap" id="days"></main>
 
 <style>
-.sec{padding-block:30px 10px}
-.sec h2{font-size:clamp(24px,4.6vw,30px);margin-bottom:12px}
-.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stay{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stay small{font-weight:300;color:var(--soft);font-size:13px}
-.stay h3{font-size:18px;margin:2px 0 6px}
-.stay p{margin:0 0 8px;font-size:15px}
+.sec{padding-block:34px 10px}
+.sec h2{font-size:clamp(30px,6vw,40px);margin-bottom:14px}
+.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stay{background:var(--g);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.stay small{color:var(--mari);font-weight:700;font-size:13px}
+.stay h3{font-size:19px;margin:4px 0 6px}
+.stay p{margin:0 0 10px;font-size:15px;color:#dbe8df;flex:1}
+.stay a{color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 @media(max-width:720px){.stays{grid-template-columns:minmax(0,1fr)}}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.note{border-top:3px solid var(--tan);background:var(--card);border-radius:0 0 12px 12px;padding:12px 14px}
-.note h3{font-size:16px;margin-bottom:4px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{background:var(--card);border-radius:14px;padding:14px 16px}
+.note h3{font-size:16px;font-weight:700;margin-bottom:4px}
 .note p,.note li{font-size:15px;margin:0}
 .note ul{margin:0;padding-left:18px}
 @media(max-width:600px){.notes{grid-template-columns:minmax(0,1fr)}}
-.foot{padding-block:24px 40px;font-weight:300;font-size:13px;color:var(--soft)}
-.reset{margin-top:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.foot{padding-block:26px 44px;font-size:13px;color:var(--soft)}
+.reset{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 </style>
 <section class="wrap sec" id="stays">
   <h2>Where you sleep</h2>
   <div class="stays">
-    <div class="stay"><small>Night 1 · Lambasingi</small><h3>Hamsa Hill Resort</h3><p>Pool, open grounds, bonfire. From about ₹2,500 a night.</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Hamsa+Hill+Resort+Lambasingi">Map ↗</a></div>
-    <div class="stay"><small>Night 2 · Araku</small><h3>Mountain View Resorts</h3><p>Rooms and cottages with private balconies facing the valley. Ask for a valley-facing one.</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Mountain+View+Resorts+Araku+Valley">Map ↗</a></div>
-    <div class="stay"><small>Night 3 · Tyda</small><h3>Jungle Bells (Haritha)</h3><p>Government-run eco resort with pool and restaurant. Shortens the ride home.</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Jungle+Bells+Tyda">Map ↗</a></div>
+    <div class="stay"><small>Night 1 · Lambasingi</small><h3>Hamsa Hill Resort</h3><p>Pool, open grounds, bonfire. From about ₹2,500 a night.</p><a href="https://www.google.com/maps/search/?api=1&query=Hamsa+Hill+Resort+Lambasingi">Map ↗</a></div>
+    <div class="stay"><small>Night 2 · Araku</small><h3>Mountain View Resorts</h3><p>Rooms and cottages with private balconies facing the valley. Ask for a valley-facing one.</p><a href="https://www.google.com/maps/search/?api=1&query=Mountain+View+Resorts+Araku+Valley">Map ↗</a></div>
+    <div class="stay"><small>Night 3 · Tyda</small><h3>Jungle Bells (Haritha)</h3><p>Government-run eco resort with pool and restaurant. Shortens the ride home.</p><a href="https://www.google.com/maps/search/?api=1&query=Jungle+Bells+Tyda">Map ↗</a></div>
   </div>
 </section>
 
@@ -163,7 +179,7 @@ a{color:var(--acc)}
 {
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const D=[
-{id:'day-1',n:'Day 1',r:'Vijayawada → Lambasingi',km:'~380 km',hr:'8–9 hrs',stay:'Hamsa Hill Resort',s:[
+{id:'day-1',n:'1',r:'Vijayawada → Lambasingi',km:'~380 km',hr:'8–9 hrs',stay:'Hamsa Hill Resort',s:[
 ['5:00 AM','Leave Vijayawada on NH16','Early start beats the truck traffic.',['Highway'],'Vijayawada'],
 ['8:30 AM','Rajahmundry, Godavari crossing','Breakfast. Bridge and river B-roll in soft light.',['Film','Roadside'],'Rajahmundry Godavari bridge'],
 ['12:00 PM','Turn off NH16 for Narsipatnam','Lunch in Narsipatnam before the climb.',['Food'],'Narsipatnam'],
@@ -172,7 +188,7 @@ const D=[
 ['5:15 PM','Golden hour at the strawberry fields','Bike and fields shots, straight from the roadside.',['Film','Roadside'],'Lambasingi strawberry farms'],
 ['7:30 PM','Bonfire at the resort','Star timelapse if the sky is clear.',['Film','Rest'],'Hamsa Hill Resort Lambasingi']],
 shots:['Side pass on the Godavari bridge','Hairpin chase-cam on the Narsipatnam ghat','Helmet POV as the air turns cold','Bonfire and star timelapse']},
-{id:'day-2',n:'Day 2',r:'Lambasingi → Paderu → Araku',km:'~110 km',hr:'3.5–4 hrs',stay:'Mountain View Resorts',s:[
+{id:'day-2',n:'2',r:'Lambasingi → Paderu → Araku',km:'~110 km',hr:'3.5–4 hrs',stay:'Mountain View Resorts',s:[
 ['5:45 AM','Mist ride around Lambasingi','POV through fog on near-empty roads.',['Film','Roadside'],'Lambasingi'],
 ['6:30 AM','Thajangi Reservoir at first light','Mist over water, about 6 km out. Tripod timelapse.',['Film','Short walk'],'Thajangi Reservoir'],
 ['9:30 AM','Breakfast and checkout','Back up your memory cards.',['Stay'],'Hamsa Hill Resort Lambasingi'],
@@ -182,7 +198,7 @@ shots:['Side pass on the Godavari bridge','Hairpin chase-cam on the Narsipatnam 
 ['4:00 PM','Check in, Araku resort','Valley-view balcony room.',['Stay'],'Mountain View Resorts Araku Valley'],
 ['5:15 PM','Sunset from your balcony','Easy evening. Araku coffee and bamboo chicken.',['Film','Rest'],'Araku Valley']],
 shots:['Fog POV at dawn','Reservoir timelapse as the mist lifts','Estate drive-bys with the gimbal','Balcony sunset over the valley']},
-{id:'day-3',n:'Day 3',r:'Araku → Galikonda → Ananthagiri → Tyda',km:'~70 km',hr:'2.5 hrs + stops',stay:'Jungle Bells, Tyda',s:[
+{id:'day-3',n:'3',r:'Araku → Galikonda → Ananthagiri → Tyda',km:'~70 km',hr:'2.5 hrs + stops',stay:'Jungle Bells, Tyda',s:[
 ['5:30 AM','Madagada sunrise point','Hero shot of the trip: the cloud sea. First viewpoint only.',['Film','Short walk'],'Madagada Viewpoint Araku'],
 ['8:30 AM','Breakfast and checkout','',['Stay'],'Mountain View Resorts Araku Valley'],
 ['10:00 AM','Araku Coffee Museum','Indoors, little walking. Coffee pour close-ups.',['Film'],'Araku Coffee Museum'],
@@ -192,7 +208,7 @@ shots:['Fog POV at dawn','Reservoir timelapse as the mist lifts','Estate drive-b
 ['4:00 PM','Check in, Jungle Bells, Tyda','Takes about 35 km off tomorrow.',['Stay'],'Jungle Bells Tyda'],
 ['5:00 PM','Damuku viewpoint sunset','Roadside. Valley and railway line in view.',['Film','Roadside'],'Damuku Viewpoint']],
 shots:['Sunrise timelapse over the cloud sea','Coffee pour, slow motion','Galikonda wide with you and the bike small in frame','Damuku sunset with a train if you get lucky']},
-{id:'day-4',n:'Day 4',r:'Tyda → Ananthagiri ghat → Vijayawada',km:'~430 km',hr:'9–10 hrs',stay:'Home',s:[
+{id:'day-4',n:'4',r:'Tyda → Ananthagiri ghat → Vijayawada',km:'~430 km',hr:'9–10 hrs',stay:'Home',s:[
 ['6:30 AM','Early breakfast at Tyda','',['Stay'],'Jungle Bells Tyda'],
 ['7:15 AM','Descend the Ananthagiri ghat','Downhill hairpins in morning light. Last ghat footage.',['Film','Ghat'],'Ananthagiri ghat road'],
 ['9:30 AM','Rejoin NH16 near Anakapalli','The highway stretch begins.',['Highway'],'Anakapalli'],
@@ -203,18 +219,24 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let done={};try{done=JSON.parse(localStorage.getItem('ride-done')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('ride-done',JSON.stringify(done))}catch(e){}};
 const tag=t=>`<span class="tag ${t==='Film'?'film':t==='Optional'?'opt':''}">${esc(t)}</span>`;
-document.getElementById('nav').innerHTML=D.map(d=>`<a href="#${d.id}" data-id="${d.id}">${d.n}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>';
+const tm=t=>{const [h,ap]=t.split(' ');return `${esc(h)}<i>${esc(ap)}</i>`};
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let sh='';for(let i=0;i<46;i++){const x=rnd()*1200,y=440+rnd()*60+Math.sin(x/90)*8,k=.6+rnd()*.7;sh+=`<use href="#shrub" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+document.getElementById('shrubs').innerHTML=sh;
+let pn='';for(let i=0;i<16;i++){const x=rnd()*1200,y=505+rnd()*14,k=.8+rnd()*.9;pn+=`<use href="#pine" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+document.getElementById('pines').innerHTML=pn;
+document.getElementById('nav').innerHTML=D.map(d=>`<a href="#${d.id}" data-id="${d.id}">Day ${d.n}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>';
 document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}">
-<div class="dh"><h2>${esc(d.r)}</h2><span class="n">${d.n}</span></div>
-<div class="meta"><div><span>Distance</span><b>${esc(d.km)}</b></div><div><span>Riding</span><b>${esc(d.hr)}</b></div><div><span>Tonight</span><b>${esc(d.stay)}</b></div></div>
-<ol class="stops">${d.s.map((x,i)=>{const k=d.id+'-'+i;return `<li class="stop${done[k]?' done':''}" data-k="${k}"><span class="t">${esc(x[0])}</span><div><h3>${esc(x[1])}</h3>${x[2]?`<p>${esc(x[2])}</p>`:''}<div class="tags">${x[3].map(tag).join('')}<a class="map" href="${M(x[4])}">Map ↗</a></div></div><button class="ck" type="button" id="ck-${k}" aria-label="Mark ${esc(x[1])} done" aria-pressed="${!!done[k]}">✓</button></li>`}).join('')}</ol>
+<div class="dh"><span class="dn">${d.n}</span><div><small>Day ${d.n}</small><h2>${esc(d.r)}</h2></div></div>
+<div class="meta"><span><b>${esc(d.km)}</b></span><span>${esc(d.hr)} riding</span><span>Tonight: <b>${esc(d.stay)}</b></span></div>
+<ol class="stops">${d.s.map((x,i)=>{const k=d.id+'-'+i;return `<li class="stop${x[3].includes('Film')?' film':''}${done[k]?' done':''}" data-k="${k}"><span class="t">${tm(x[0])}</span><div class="body"><h3>${esc(x[1])}</h3>${x[2]?`<p>${esc(x[2])}</p>`:''}<div class="tags">${x[3].map(tag).join('')}<a class="map" href="${M(x[4])}">Map ↗</a></div></div><button class="ck" type="button" id="ck-${k}" aria-label="Mark ${esc(x[1])} done" aria-pressed="${!!done[k]}">✓</button></li>`}).join('')}</ol>
 <div class="shots"><h3>Shot list</h3><ul>${d.shots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
 </section>`).join('');
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const li=b.closest('.stop'),k=li.dataset.k;done[k]=!done[k];if(!done[k])delete done[k];li.classList.toggle('done',!!done[k]);b.setAttribute('aria-pressed',!!done[k]);save()});
 document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.stop.done').forEach(li=>{li.classList.remove('done');li.querySelector('.ck').setAttribute('aria-pressed','false')})});
-const links=[...document.querySelectorAll('#nav a')];
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));const a=links.find(a=>a.dataset.id===en.target.id);if(a){const n=document.getElementById('nav');n.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('.day,#stays,#notes').forEach(s=>io.observe(s));
+const links=[...document.querySelectorAll('#nav a')],nav=document.getElementById('nav');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));const a=links.find(a=>a.dataset.id===en.target.id);if(a)nav.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.day,#stays,#notes').forEach(el=>io.observe(el));
 }
 </script>
 </body>
