@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lambasingi Araku Ride</title>
-<meta name="claude:search" content="A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone. Each day shows the route, distance, stay, a timed route line of stops with map links and tick boxes, and a shot list for filming. Looks like a travel poster and rider's roadbook, with misty green ghat hills and a marigold sunrise at the top.">
+<meta name="claude:search" content="A four-day motorcycle trip itinerary from Vijayawada through Lambasingi, Paderu, Araku Valley and Tyda, built for reading on a phone. Each day shows the route, distance, stay, a timed route line of stops with map links and tick boxes, and a separate shoot list that groups every shot by place, with the camera to use, its settings and a tick box. Looks like a travel poster and rider's roadbook, with misty green ghat hills and a marigold sunrise at the top.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -89,11 +89,16 @@ a{color:var(--acc)}
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.navrow{display:flex;gap:8px;align-items:center;padding-block:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.seg{flex:none;display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
+.seg button{min-height:38px;border:0;background:none;padding:0 13px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--mari);color:#1b1206}
+.seg button:focus-visible{outline:3px solid var(--g);outline-offset:1px}
 .nav a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
 .nav a.on{background:var(--g);color:#fff}
 </style>
-<nav class="nav"><div class="wrap" id="nav"></div></nav>
+<nav class="nav"><div class="wrap navrow"><div class="seg" role="tablist"><button type="button" id="m-plan" data-m="plan" role="tab">Ride plan</button><button type="button" id="m-shoot" data-m="shoot" role="tab">Shoot list</button></div><div class="chips" id="nav"></div></div></nav>
 
 <style>
 .day{padding-block:30px 8px}
@@ -130,6 +135,7 @@ a{color:var(--acc)}
 .shots li{font-size:15px;margin:2px 0}
 @media(max-width:480px){.stop{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 8px}.dn{font-size:52px}.shots{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div id="plan">
 <main class="wrap" id="days"></main>
 
 <style>
@@ -170,9 +176,58 @@ a{color:var(--acc)}
   </div>
 </section>
 
+</div>
+
+<style>
+.lead{margin:0 0 14px;color:var(--soft);font-size:16px}
+.prog{height:10px;border-radius:99px;background:var(--card);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--mari);transition:width .3s}
+.pnum{font-size:14px;font-weight:700}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kitc{background:var(--card);border-radius:14px;padding:14px 16px}
+.kitc h3{font-size:17px;font-weight:700;margin:6px 0 4px}
+.kitc p{margin:0 0 6px;font-size:15px}
+.kitc ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
+@media(max-width:720px){.kit{grid-template-columns:minmax(0,1fr)}}
+.dev{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.dev.d360{background:var(--mari);color:#1b1206}
+.dev.dCAN{background:var(--g);color:#fff}
+.dev.dS24{border:1.5px solid var(--ink);color:var(--ink)}
+.dev.dALL{background:var(--card);color:var(--soft)}
+.scene{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);padding:10px 14px}
+.sh b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;color:var(--acc)}
+.sh h3{font-size:16px;font-weight:700;flex:1 1 12em}
+.sh .when{font-size:13px;color:var(--soft);white-space:nowrap}
+.sh .why{flex-basis:100%;font-size:14px;color:var(--soft)}
+.shot{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}
+.shot p{margin:4px 0 0;font-size:15px;font-weight:500}
+.shot small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.shot .ck{margin:0}
+.shot.done .ck{background:var(--g);border-color:var(--g);color:#fff}
+.shot.done p{text-decoration:line-through;text-decoration-color:var(--soft);color:var(--soft)}
+.dcount{margin-left:auto;font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.toshoot{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin:14px 0 4px;padding:0 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+.toshoot span{color:var(--acc);white-space:nowrap}
+</style>
+<div id="shoot" hidden>
+<section class="wrap sec" id="kit">
+  <h2>Shoot list</h2>
+  <p class="lead">Every shot, by place. Tick each one as you get it, before you leave the spot.</p>
+  <div class="pnum" id="pnum"></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="kit">
+    <div class="kitc"><span class="dev d360">Insta360</span><h3>Rides with you</h3><p>Helmet POV, or third-person on the long selfie stick clamped to the bike.</p><ul><li>360 video, top resolution, 30fps; reframe later in the Insta360 app</li><li>Wind muff on, wind reduction on</li><li>Mount the stick before riding; never hold it while riding</li></ul></div>
+    <div class="kitc"><span class="dev dCAN">Canon 1300D</span><h3>Lives on the tripod</h3><p>Ride-pasts, wides, sunsets and every thumbnail photo.</p><ul><li>1080p 25fps, manual mode, shutter 1/50 s</li><li>ISO 100 to 400 by day, f/8 to f/11 in bright sun</li><li>Manual focus on the spot you will ride past</li><li>Clips stop at about 30 min or 4 GB; spare battery in a warm pocket</li></ul></div>
+    <div class="kitc"><span class="dev dS24">Galaxy S24</span><h3>In your hand</h3><p>Close-ups, slow motion, time-lapses and vertical clips for reels.</p><ul><li>4K 30fps; Slow motion mode for pours and water</li><li>Hyperlapse mode on the mini tripod for time-lapses</li><li>Press and hold on the sky to lock exposure and focus</li><li>One tripod? The S24 time-lapse gets it; rest the Canon on the seat</li></ul></div>
+  </div>
+</section>
+<div id="sdays"></div>
+</div>
+
 <footer class="wrap foot">
   Distances and times are approximate. Check Maps and the weather on the morning of each day.
-  <br><button class="reset" id="reset" type="button">Clear all ticks</button>
+  <br><button class="reset" id="reset" type="button">Clear ride plan ticks</button> <button class="reset" id="reset2" type="button">Clear shoot list ticks</button>
 </footer>
 
 <script>
@@ -225,18 +280,143 @@ let sh='';for(let i=0;i<46;i++){const x=rnd()*1200,y=440+rnd()*60+Math.sin(x/90)
 document.getElementById('shrubs').innerHTML=sh;
 let pn='';for(let i=0;i<16;i++){const x=rnd()*1200,y=505+rnd()*14,k=.8+rnd()*.9;pn+=`<use href="#pine" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
 document.getElementById('pines').innerHTML=pn;
-document.getElementById('nav').innerHTML=D.map(d=>`<a href="#${d.id}" data-id="${d.id}">Day ${d.n}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>';
 document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}">
 <div class="dh"><span class="dn">${d.n}</span><div><small>Day ${d.n}</small><h2>${esc(d.r)}</h2></div></div>
 <div class="meta"><span><b>${esc(d.km)}</b></span><span>${esc(d.hr)} riding</span><span>Tonight: <b>${esc(d.stay)}</b></span></div>
 <ol class="stops">${d.s.map((x,i)=>{const k=d.id+'-'+i;return `<li class="stop${x[3].includes('Film')?' film':''}${done[k]?' done':''}" data-k="${k}"><span class="t">${tm(x[0])}</span><div class="body"><h3>${esc(x[1])}</h3>${x[2]?`<p>${esc(x[2])}</p>`:''}<div class="tags">${x[3].map(tag).join('')}<a class="map" href="${M(x[4])}">Map ↗</a></div></div><button class="ck" type="button" id="ck-${k}" aria-label="Mark ${esc(x[1])} done" aria-pressed="${!!done[k]}">✓</button></li>`}).join('')}</ol>
-<div class="shots"><h3>Shot list</h3><ul>${d.shots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+<button type="button" class="toshoot" data-day="${d.n}">Day ${d.n} shoot list <span id="ts-${d.n}"></span></button>
 </section>`).join('');
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const li=b.closest('.stop'),k=li.dataset.k;done[k]=!done[k];if(!done[k])delete done[k];li.classList.toggle('done',!!done[k]);b.setAttribute('aria-pressed',!!done[k]);save()});
 document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.stop.done').forEach(li=>{li.classList.remove('done');li.querySelector('.ck').setAttribute('aria-pressed','false')})});
-const links=[...document.querySelectorAll('#nav a')],nav=document.getElementById('nav');
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));const a=links.find(a=>a.dataset.id===en.target.id);if(a)nav.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('.day,#stays,#notes').forEach(el=>io.observe(el));
+
+const DEV={'360':'Insta360','CAN':'Canon 1300D','S24':'Galaxy S24','ALL':'All gear'};
+const EVE=['ALL','Charge Canon battery, Insta360 and S24; back up all three cards','Then wipe the lenses and lay out gloves and thermals for the morning'];
+const S=[
+{n:'1',sc:[
+['D1-S1','4:45 AM','Home, Vijayawada','Vijayawada','Gear-up in the dark',[
+['S24','Close-ups: gloves on, helmet buckle, key turn, headlight on','4K 30fps, hold each 5 s'],
+['CAN','Wide of you gearing up beside the bike','Tripod, 18mm, ISO up to 1600 in the dark'],
+['360','Engine start in POV, then leave it rolling as you ride out','Helmet mount; start recording before the engine']]],
+['D1-S2','5:00 to 7:30 AM','NH16, first safe pull-off after sunrise','NH16 Vijayawada Eluru','Empty highway at dawn',[
+['360','Sunrise over the fields in POV','Helmet; record in 5 minute chunks'],
+['CAN','Ride-past with the sun behind you','Tripod at a safe lay-by, ride away, turn, ride past twice'],
+['S24','Vertical clip of the bike against the dawn sky','For the reels']]],
+['D1-S3','8:30 AM','Rajahmundry','Rajahmundry Godavari bridge','Breakfast and the Godavari',[
+['S24','Chai pour and breakfast close-ups','Slow motion mode for the pour'],
+['360','Godavari bridge crossing, third-person','Selfie stick clamped to the bike; set up before the bridge, no stopping on it'],
+['CAN','River wide from a safe spot, plus a photo','Tripod, 18mm']]],
+['D1-S4','2:30 PM','Narsipatnam to Lambasingi ghat','Lambasingi ghat road','The ghat climb',[
+['360','Third-person through the hairpins: the key riding shot','Selfie stick on the bike; record the whole climb'],
+['CAN','Tripod at one hairpin: ride up, come back, ride up again','55mm, from the outside of the bend, off the road'],
+['S24','Hands and gear shifts, quick handheld cutaways at a stop','4K 30fps']]],
+['D1-S5','~4:00 PM','Top of the ghat','Lambasingi','The cold arrives',[
+['S24','Weather app or temperature close-up; zipping the jacket','4K 30fps'],
+['CAN','First view over the hills, video wide plus a thumbnail photo','Tripod, 18mm, f/8'],
+['ALL','30 seconds of ambient sound on the S24 voice recorder','Name it D1-S5']]],
+['D1-S6','4:30 PM','Hamsa Hill Resort','Hamsa Hill Resort Lambasingi','Arrival',[
+['360','Ride in through the gate, helmet off','Helmet mount'],
+['S24','Room or balcony reveal: walk in and open the curtain; pool wide','4K 30fps, slow steady walk']]],
+['D1-S7','5:15 PM','Strawberry fields, Lambasingi','Lambasingi strawberry farms','Golden hour',[
+['CAN','Silhouette of you and the bike against the low sun, video and photos','Tripod, 55mm, expose for the sky'],
+['S24','Strawberry close-ups; picking one in slow motion','Slow motion mode'],
+['S24','Vertical walk back to the bike','For the reels']]],
+['D1-S8','7:30 PM','Resort bonfire','Hamsa Hill Resort Lambasingi','Bonfire and stars',[
+['S24','Flames and hands warming in slow motion','Slow motion mode'],
+['CAN','Star photos if the sky is clear','18mm, f/3.5, 15 s, ISO 3200, 2 s self-timer'],
+['S24','Night sky time-lapse','Hyperlapse on the tripod, 20 minutes']]],
+['D1-EV','Night','Room','Hamsa Hill Resort Lambasingi','Before bed',[EVE.slice()]]]},
+{n:'2',sc:[
+['D2-S1','5:45 AM','Roads around Lambasingi','Lambasingi','Fog ride',[
+['CAN','Your headlight coming out of the fog towards the camera: the key shot','Tripod off the roadside, manual focus on the road, 1080p 25fps'],
+['360','Fog POV on the empty road','Helmet mount'],
+['S24','Your breath in the cold air, close-up','4K 30fps']]],
+['D2-S2','6:30 AM','Thajangi Reservoir','Thajangi Reservoir','Mist on the water',[
+['S24','Mist lifting off the water','Hyperlapse on the tripod, 15 minutes, exposure locked'],
+['CAN','Wide of you sitting by the water with chai, video and photos','Canon on the bike seat or a rock, 18mm'],
+['ALL','30 seconds of ambient sound','Name it D2-S2']]],
+['D2-S3','9:30 AM','Resort','Hamsa Hill Resort Lambasingi','Packing up',[
+['S24','Strapping luggage, boots on, map on the phone: quick cuts','4K 30fps, 3 s each']]],
+['D2-S4','10:30 AM','Lambasingi to Paderu estates','Paderu','Coffee and pepper country',[
+['360','Third-person between estate rows','Selfie stick on the bike'],
+['CAN','Ride-past between estate rows','Tripod, 55mm'],
+['S24','Coffee cherries and pepper vines close-up','4K 30fps; ask before filming people']]],
+['D2-S5','2:30 PM','Chaparai Waterfalls','Chaparai Waterfalls Araku','Water over rocks',[
+['S24','Water over the rocks in slow motion','Slow motion mode'],
+['CAN','Wide with the bike parked near the falls','Tripod, 18mm, f/11']]],
+['D2-S6','4:00 PM','Mountain View Resorts, Araku','Mountain View Resorts Araku Valley','Arrival',[
+['360','Ride in, helmet off','Helmet mount'],
+['S24','Balcony reveal over the valley','4K 30fps']]],
+['D2-S7','5:15 PM','Your balcony','Mountain View Resorts Araku Valley','Balcony sunset',[
+['S24','Sunset time-lapse with an Araku coffee cup in front','Hyperlapse on the tripod, lock on the sky'],
+['CAN','Sunset photos and a slow video pan','Tripod, 55mm'],
+['S24','Bamboo chicken dinner close-ups','4K 30fps']]],
+['D2-EV','Night','Room','Mountain View Resorts Araku Valley','Before bed',[EVE.slice(),['ALL','Set the alarm for 4:45 AM; check Madagada sunrise time','']]]]},
+{n:'3',sc:[
+['D3-S1','5:15 to 6:45 AM','Madagada sunrise point','Madagada Viewpoint Araku','The hero shot: cloud sea sunrise',[
+['360','POV riding up the narrow road at blue hour','Helmet mount'],
+['S24','Sunrise time-lapse from 20 minutes before sunrise','Hyperlapse on the tripod, exposure locked on the sky'],
+['CAN','Your silhouette at the edge with the bike, video and photos','On a rock or the bike seat, 55mm, expose for the sky'],
+['CAN','Slow pan across the cloud sea','1080p 25fps, smooth and slow'],
+['360','Held up high over the clouds for a drone-like shot','Standing still at the viewpoint only'],
+['ALL','30 seconds of ambient sound','Name it D3-S1']]],
+['D3-S2','10:00 AM','Araku Coffee Museum','Araku Coffee Museum','Coffee where it grows',[
+['S24','Coffee pour in slow motion','Slow motion mode'],
+['S24','Beans close-up and your first sip','4K 30fps']]],
+['D3-S3','11:30 AM','Galikonda viewpoint','Galikonda Viewpoint','Hills forever',[
+['CAN','You and the bike small against the hills, plus a thumbnail photo','Tripod, 18mm, f/8'],
+['360','Third-person ride-past with the valley behind','Selfie stick on the bike']]],
+['D3-S4','12:30 PM','Ananthagiri coffee estates','Ananthagiri coffee plantations','Estates and lunch',[
+['360','Estate drive-by in POV','Helmet mount'],
+['S24','Lunch close-ups','4K 30fps']]],
+['D3-S5','2:30 PM','Borra Caves (optional)','Borra Caves','Skip if tired',[
+['S24','Entrance wide and the lit rock formations','Handheld, Night video if dark']]],
+['D3-S6','5:00 PM','Damuku viewpoint','Damuku Viewpoint','Last sunset in the hills',[
+['CAN','Sunset over the valley and railway line, with a train if you get lucky','Tripod, 55mm'],
+['S24','Sunset time-lapse','Hyperlapse on the mini tripod'],
+['CAN','You and the bike in silhouette, photos','Expose for the sky']]],
+['D3-EV','Night','Jungle Bells, Tyda','Jungle Bells Tyda','Before bed',[EVE.slice(),['ALL','Long day tomorrow: pack the bike tonight','']]]]},
+{n:'4',sc:[
+['D4-S1','7:15 AM','Ananthagiri ghat descent','Ananthagiri ghat road','Coming down',[
+['360','Third-person down the hairpins','Selfie stick on the bike'],
+['CAN','Last tripod ride-past with the hills behind','55mm, safe spot off the road']]],
+['D4-S2','~9:00 AM','Bottom of the ghat','Anakapalli','Back in the heat',[
+['S24','Unzipping the jacket, a fuel stop, the plains opening up','4K 30fps']]],
+['D4-S3','Late afternoon','NH16, Godavari crossing','Rajahmundry Godavari bridge','Highway home',[
+['360','Long highway POV in golden light, and the Godavari crossing','Helmet mount']]],
+['D4-S4','6:30 PM','Home, Vijayawada','Vijayawada','The last shot',[
+['S24','Engine off, odometer close-up, dusty boots, helmet down','4K 30fps, hold each 5 s'],
+['CAN','Bike parked at home, wide video and a closing photo','Tripod, 18mm']]]]}];
+let sd={};try{sd=JSON.parse(localStorage.getItem('ride-shots')||'{}')}catch(e){}
+const ssave=()=>{try{localStorage.setItem('ride-shots',JSON.stringify(sd))}catch(e){}};
+const allKeys=[];
+document.getElementById('sdays').innerHTML=S.map(d=>`<section class="wrap day" id="sd-${d.n}">
+<div class="dh"><span class="dn">${d.n}</span><div><small>Day ${d.n}</small><h2>Day ${d.n} shots</h2></div><span class="dcount" id="dc-${d.n}"></span></div>
+${d.sc.map(c=>`<div class="scene"><div class="sh"><b>${esc(c[0].replace(/^D\d-/,''))}</b><h3>${esc(c[2])}</h3><span class="when">${esc(c[1])}</span><a class="map" href="${M(c[3])}">Map ↗</a><span class="why">${esc(c[4])}</span></div>
+${c[5].map((x,i)=>{const k=c[0]+'-'+i;allKeys.push([d.n,k]);return `<div class="shot${sd[k]?' done':''}" data-k="${k}"><div><span class="dev d${x[0]}">${esc(DEV[x[0]])}</span><p>${esc(x[1])}</p>${x[2]?`<small>${esc(x[2])}</small>`:''}</div><button class="ck" type="button" id="sk-${k}" aria-label="Mark shot done" aria-pressed="${!!sd[k]}">✓</button></div>`}).join('')}</div>`).join('')}
+</section>`).join('');
+const counts=()=>{let t=0,dn=0;const per={};allKeys.forEach(([n,k])=>{per[n]=per[n]||[0,0];per[n][1]++;t++;if(sd[k]){per[n][0]++;dn++}});
+Object.keys(per).forEach(n=>{const a=document.getElementById('dc-'+n),b=document.getElementById('ts-'+n);if(a)a.textContent=per[n][0]+' / '+per[n][1]+' shots';if(b)b.textContent=per[n][0]+' / '+per[n][1]+' →'});
+document.getElementById('pnum').textContent=dn+' of '+t+' shots done';document.getElementById('pbar').style.width=(t?dn/t*100:0)+'%'};
+counts();
+document.getElementById('sdays').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const r=b.closest('.shot'),k=r.dataset.k;if(sd[k])delete sd[k];else sd[k]=1;r.classList.toggle('done',!!sd[k]);b.setAttribute('aria-pressed',!!sd[k]);ssave();counts()});
+document.getElementById('reset2').addEventListener('click',()=>{sd={};ssave();document.querySelectorAll('.shot.done').forEach(r=>{r.classList.remove('done');r.querySelector('.ck').setAttribute('aria-pressed','false')});counts()});
+
+const nav=document.getElementById('nav'),plan=document.getElementById('plan'),shoot=document.getElementById('shoot');
+let links=[];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));const a=links.find(a=>a.dataset.id===en.target.id);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-8,behavior:'smooth'})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('#days .day,#stays,#notes,#kit,#sdays .day').forEach(el=>io.observe(el));
+const setMode=(m,jump)=>{plan.hidden=m!=='plan';shoot.hidden=m!=='shoot';
+document.querySelectorAll('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
+nav.innerHTML=m==='plan'?D.map(d=>`<a href="#${d.id}" data-id="${d.id}">Day ${d.n}</a>`).join('')+'<a href="#stays" data-id="stays">Stays</a><a href="#notes" data-id="notes">Notes</a>'
+:'<a href="#kit" data-id="kit">Cameras</a>'+S.map(d=>`<a href="#sd-${d.n}" data-id="sd-${d.n}">Day ${d.n}</a>`).join('');
+links=[...nav.querySelectorAll('a')];try{localStorage.setItem('ride-mode',m)}catch(e){}
+if(jump){const t=document.getElementById(jump);if(t)t.scrollIntoView()}else window.scrollTo(0,0)};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.toshoot');if(b)setMode('shoot','sd-'+b.dataset.day)});
+let m0='plan';try{m0=localStorage.getItem('ride-mode')||'plan'}catch(e){}
+const h=location.hash.slice(1);if(h==='kit'||h.startsWith('sd-'))m0='shoot';else if(h.startsWith('day-')||h==='stays'||h==='notes')m0='plan';
+setMode(m0,h||null);
+
 }
 </script>
 </body>
